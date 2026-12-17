@@ -1,0 +1,9 @@
+{
+  // Prepared for Cloudflare Workers static assets. This file was not deployed.
+  "name": "genevin",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

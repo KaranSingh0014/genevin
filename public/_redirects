@@ -1,0 +1,2 @@
+# Cloudflare Pages-style SPA fallback. Not used by the Vite dev server.
+/* /index.html 200
