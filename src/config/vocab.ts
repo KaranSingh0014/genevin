@@ -11,12 +11,16 @@ export type Role = (typeof ROLES)[number]["id"]
 
 export const SECTORS = [
   "Agriculture",
+  "Clean technology",
   "Climate",
   "Education",
+  "Electric mobility",
   "Health",
+  "Local commerce",
   "Logistics",
   "Manufacturing",
-  "Local commerce",
+  "Robotics",
+  "Semiconductors",
   "Software",
 ] as const
 
@@ -25,11 +29,15 @@ export const STAGES = ["Idea", "Prototype", "Pilot", "Early revenue"] as const
 export const NEEDS = [
   "Pilot farm",
   "Pilot site",
+  "Pilot customer",
   "Design partner",
   "Student collaborator",
+  "Co-founder",
   "Mentor",
+  "Manufacturing partner",
   "Distribution partner",
   "Technical partner",
+  "Investor introduction",
 ] as const
 
 export const CITIES = [
@@ -43,6 +51,7 @@ export const CITIES = [
   "Pune",
   "Surat",
   "Vadodara",
+  "Nashik",
   "Varanasi",
 ] as const
 
@@ -62,7 +71,7 @@ export const OPPORTUNITY_KINDS = [
 
 export type OpportunityKind = (typeof OPPORTUNITY_KINDS)[number]["id"]
 
-export const OPPORTUNITY_PLACES = ["Ahmedabad", "Jaipur", "Gujarat", "Remote"] as const
+export const OPPORTUNITY_PLACES = ["Ahmedabad", "Bengaluru", "Gujarat", "Jaipur", "Mumbai", "Nashik", "Pune", "Vadodara", "Remote"] as const
 
 export const PAGE_SIZE = 4
 

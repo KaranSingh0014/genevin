@@ -43,7 +43,7 @@ import {
   normalizeRoles,
 } from "./validate.ts"
 
-export const DEMO_DB_KEY = "genevin.demo.db.v1"
+export const DEMO_DB_KEY = "genevin.demo.db.v2"
 export const DEMO_SESSION_KEY = "genevin.demo.session.v1"
 
 export type LocalStore = {

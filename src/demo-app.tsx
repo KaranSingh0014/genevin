@@ -2,9 +2,12 @@ import { BrowserRouter, Route, Routes } from "react-router-dom"
 import { AppShell } from "./components/layout/AppShell.tsx"
 import { StoreProvider } from "./data/store-context.tsx"
 import { DiscoverPage } from "./pages/DiscoverPage.tsx"
+import { FoundersPage, HowItWorksPage, InvestorPage, PassportIndexPage, ProgressIndexPage, SavedPage } from "./pages/GuidePages.tsx"
 import { InboxPage } from "./pages/InboxPage.tsx"
+import { LandingPage } from "./pages/LandingPage.tsx"
 import { MyStartupsPage } from "./pages/MyStartupsPage.tsx"
 import { NotFoundPage } from "./pages/NotFoundPage.tsx"
+import { OnboardingPage } from "./pages/OnboardingPage.tsx"
 import { OpportunitiesPage } from "./pages/OpportunitiesPage.tsx"
 import { OpportunityEditorPage } from "./pages/OpportunityEditorPage.tsx"
 import { OpportunityPage } from "./pages/OpportunityPage.tsx"
@@ -18,9 +21,17 @@ export default function DemoApp() {
   return (
     <StoreProvider>
       <BrowserRouter>
-        <AppShell>
-          <Routes>
-            <Route path="/" element={<DiscoverPage />} />
+        <Routes>
+          <Route path="/" element={<LandingPage />} />
+          <Route path="/start" element={<OnboardingPage />} />
+          <Route element={<AppShell />}>
+            <Route path="/discover" element={<DiscoverPage />} />
+            <Route path="/founders" element={<FoundersPage />} />
+            <Route path="/investors" element={<InvestorPage />} />
+            <Route path="/how-it-works" element={<HowItWorksPage />} />
+            <Route path="/passport" element={<PassportIndexPage />} />
+            <Route path="/progress" element={<ProgressIndexPage />} />
+            <Route path="/saved" element={<SavedPage />} />
             <Route path="/startups/:startupId" element={<StartupPage />} />
             <Route path="/my/startups" element={<MyStartupsPage />} />
             <Route path="/my/startups/new" element={<StartupEditorPage />} />
@@ -33,8 +44,8 @@ export default function DemoApp() {
             <Route path="/inbox/:threadKind/:threadId" element={<ThreadPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </AppShell>
+          </Route>
+        </Routes>
       </BrowserRouter>
     </StoreProvider>
   )

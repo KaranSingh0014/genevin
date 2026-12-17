@@ -17,8 +17,14 @@ This repository runs a local demo. It does not connect to Supabase, Google, or a
 Open PowerShell in this folder.
 
 ```powershell
-npm install
-npm run dev
+npm.cmd install
+npm.cmd run dev
+```
+
+If PowerShell says npm.ps1 cannot be loaded, the `npm.cmd` form above avoids that. You can also allow local scripts once for your Windows user:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 ```
 
 `npm install` prints a package tree and ends without an error.
@@ -29,7 +35,7 @@ npm run dev
 Local:   http://localhost:5173/
 ```
 
-Open that address. You should see the Genevin discovery feed and a banner that says the people and startups are fictional. Leave this window open while you use the app.
+Open that address. You should see the Genevin home page and a banner that says the people and startups are fictional. Choose **Get started**, pick a fictional person, then open **Discover**. Leave this window open while you use the app.
 
 Stop the server with Ctrl+C.
 
@@ -45,8 +51,8 @@ The demo has four fictional people. Open the **Demo identity** menu and choose o
 | Kabir Das | Student | kabir.das@example.com | A third person, with no access to other people's threads |
 
 1. Stay signed out and open Discover. AgroSense is not listed. Its public address does not open.
-2. Choose Ananya. Open My startups, edit AgroSense, and publish it with the need **Pilot farm**.
-3. In another tab, choose Rohan. Filter by Agriculture, Prototype or any stage, Vadodara, and Pilot farm. Open AgroSense and request an introduction.
+2. Choose Ananya. Open My startups, edit AgroSense, and publish it with the need **Pilot farm**. Its stage in the sample is Pilot.
+3. In another tab, choose Rohan. Filter by Agriculture, Pilot, Vadodara, and Pilot farm. Open AgroSense and request an introduction.
 4. As Ananya, open Inbox, accept, and send a message. Rohan's tab can reply after a refresh.
 5. As Kabir, the conversation is not in the inbox, and editing AgroSense is refused.
 6. As Meera, open Opportunities and the irrigation trial. As Ananya, respond with the published AgroSense. Meera can accept. Kabir cannot read that proposal.

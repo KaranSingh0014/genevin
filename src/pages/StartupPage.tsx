@@ -1,15 +1,14 @@
 import { useState, type FormEvent } from "react"
-import { Link, useLocation, useNavigate, useParams } from "react-router-dom"
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom"
 import { INTRO_PURPOSES } from "../config/vocab.ts"
 import { errorMessage } from "../data/errors.ts"
 import { useActor, useStore } from "../data/store-context.tsx"
 import { usePageTitle } from "../hooks/usePageTitle.ts"
 import { useStoreQuery } from "../hooks/useStoreQuery.ts"
-import { CopyLinkButton } from "../components/CopyLinkButton.tsx"
 import { DemoIdentityPicker } from "../components/DemoIdentityPicker.tsx"
 import { ProgressForm } from "../components/ProgressForm.tsx"
 import { QueryGate, StatusMessage } from "../components/StateMessage.tsx"
-import { StartupView } from "../components/startup/StartupView.tsx"
+import { StartupProfile } from "../components/startup/StartupProfile.tsx"
 import { Button } from "../components/ui/button.tsx"
 import { Label, Select, Textarea } from "../components/ui/controls.tsx"
 
@@ -92,6 +91,7 @@ function IntroPanel({ startupId, ownerId }: { startupId: string; ownerId: string
 
 export function StartupPage() {
   const { startupId = "" } = useParams()
+  const [params, setParams] = useSearchParams()
   const navigate = useNavigate()
   const actor = useActor()
   const { store } = useStore()
@@ -100,6 +100,7 @@ export function StartupPage() {
   usePageTitle(result.data?.name ?? "Startup")
   const notice = (location.state as { notice?: string } | null)?.notice
   const [error, setError] = useState<string | null>(null)
+  const tab = params.get("tab") ?? "overview"
 
   return (
     <QueryGate {...result}>
@@ -113,28 +114,43 @@ export function StartupPage() {
                 {error}
               </p>
             ) : null}
-            <StartupView startup={startup} />
-            <CopyLinkButton />
-            {owner ? (
-              <div className="flex flex-wrap gap-3">
-                <Link to={`/my/startups/${startup.id}/edit`} className="inline-flex h-11 items-center rounded-md border border-border px-4">
-                  Edit
-                </Link>
-                <Button
-                  variant="outline"
-                  onClick={() => {
-                    if (!window.confirm("Unpublish this startup? It will leave search and the public link will stop working.")) return
-                    void store.unpublishStartup(startup.id).then(
-                      () => navigate("/my/startups", { state: { notice: "Unpublished. It is hidden from search and public links." } }),
-                      (caught: unknown) => setError(errorMessage(caught)),
-                    )
-                  }}
-                >
-                  Unpublish
-                </Button>
-              </div>
-            ) : null}
-            {owner ? <ProgressForm startupId={startup.id} /> : <IntroPanel startupId={startup.id} ownerId={startup.founder.id} />}
+            <StartupProfile
+              startup={startup}
+              tab={tab}
+              onTab={(next) => {
+                setParams((current) => {
+                  const copy = new URLSearchParams(current)
+                  if (next === "overview") copy.delete("tab")
+                  else copy.set("tab", next)
+                  return copy
+                })
+              }}
+              updates={owner ? <ProgressForm startupId={startup.id} /> : null}
+              aside={
+                owner ? (
+                  <div className="flex flex-col gap-2">
+                    <Link to={`/my/startups/${startup.id}/edit`} className="text-sm text-primary">
+                      Edit
+                    </Link>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        if (!window.confirm("Unpublish this startup? It will leave search and the public link will stop working.")) return
+                        void store.unpublishStartup(startup.id).then(
+                          () => navigate("/my/startups", { state: { notice: "Unpublished. It is hidden from search and public links." } }),
+                          (caught: unknown) => setError(errorMessage(caught)),
+                        )
+                      }}
+                    >
+                      Unpublish
+                    </Button>
+                  </div>
+                ) : (
+                  <IntroPanel startupId={startup.id} ownerId={startup.founder.id} />
+                )
+              }
+            />
           </div>
         )
       }}

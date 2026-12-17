@@ -3,8 +3,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -24,40 +24,46 @@
 
 :root {
   color-scheme: light;
-  --background: #f3efe4;
-  --foreground: #1c1915;
-  --card: #fbf8f2;
-  --card-foreground: #1c1915;
-  --primary: #0b5a48;
+  --background: #f7f8fb;
+  --foreground: #141d30;
+  --card: #ffffff;
+  --card-foreground: #141d30;
+  --primary: #294fea;
   --primary-foreground: #ffffff;
-  --secondary: #e7e0d2;
-  --secondary-foreground: #1c1915;
-  --muted: #ebe4d4;
-  --muted-foreground: #4a453e;
-  --accent: #e4f2ec;
-  --accent-foreground: #08483a;
+  --secondary: #eef1f6;
+  --secondary-foreground: #141d30;
+  --muted: #eef1f6;
+  --muted-foreground: #58657b;
+  --accent: #e8edff;
+  --accent-foreground: #1d3bb8;
   --destructive: #8d1d1d;
-  --border: #d5ccbb;
-  --ring: #0b5a48;
+  --border: #e1e6ee;
+  --ring: #294fea;
+  --success: #08785c;
+  --warning: #d97706;
+  --navy: #101828;
 }
 
 .dark {
   color-scheme: dark;
-  --background: #12110f;
-  --foreground: #f6f1e6;
-  --card: #1d1b17;
-  --card-foreground: #f6f1e6;
-  --primary: #8fe0c8;
-  --primary-foreground: #06241c;
-  --secondary: #2a2722;
-  --secondary-foreground: #f6f1e6;
-  --muted: #26231e;
-  --muted-foreground: #d2c8b8;
-  --accent: #17332c;
-  --accent-foreground: #d5f6ea;
+  --background: #0b1019;
+  --foreground: #f1f5fe;
+  --card: #161e2b;
+  --card-foreground: #f1f5fe;
+  --primary: #8ea8ff;
+  --primary-foreground: #101828;
+  --secondary: #1c2636;
+  --secondary-foreground: #f1f5fe;
+  --muted: #1c2636;
+  --muted-foreground: #b7c3d6;
+  --accent: #243156;
+  --accent-foreground: #dbe4ff;
   --destructive: #ffb4b4;
-  --border: #3d3830;
-  --ring: #8fe0c8;
+  --border: #293449;
+  --ring: #8ea8ff;
+  --success: #3dbe98;
+  --warning: #f5b942;
+  --navy: #f1f5fe;
 }
 
 body {
@@ -66,15 +72,16 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: 1.0625rem;
-  line-height: 1.55;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-weight: 600;
+  letter-spacing: -0.02em;
   line-height: 1.15;
 }
 

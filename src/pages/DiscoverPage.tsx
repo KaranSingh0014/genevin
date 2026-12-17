@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react"
-import { Link, useSearchParams } from "react-router-dom"
-import { brand } from "../config/brand.ts"
+import { useSearchParams } from "react-router-dom"
 import { CITIES, NEEDS, SECTORS, STAGES } from "../config/vocab.ts"
-import { useStoreQuery } from "../hooks/useStoreQuery.ts"
 import { usePageTitle } from "../hooks/usePageTitle.ts"
+import { useStoreQuery } from "../hooks/useStoreQuery.ts"
 import { EmptyMessage, QueryGate } from "../components/StateMessage.tsx"
 import { StartupCard } from "../components/startup/StartupCard.tsx"
 import { Button } from "../components/ui/button.tsx"
@@ -13,12 +12,25 @@ function read(params: URLSearchParams, name: string): string {
   return params.get(name) ?? ""
 }
 
+const intents: Record<string, string> = {
+  idea: "You said you have an idea. Publish when the problem and the solution are clear enough to show.",
+  building: "You said you are building. The feed shows work other founders have already published.",
+  discover: "You asked to discover startups. Filters narrow the feed. They do not rank anyone by followers.",
+  investor: "You are reading as someone interested in startups. Nothing on this page is an investment offer.",
+  join: "You want to join a startup. Read what each founder says they need, then request an introduction.",
+  business: "You represent a business. Opportunities are where a pilot or a problem is posted.",
+  mentor: "You want to mentor. An introduction opens only if the founder accepts.",
+}
+
 export function DiscoverPage() {
   usePageTitle("Discover")
   const [params, setParams] = useSearchParams()
   const q = read(params, "q")
   const [draft, setDraft] = useState(q)
   useEffect(() => setDraft(q), [q])
+  const blind = params.get("blind") === "1"
+  const layout = params.get("view") === "list" ? "list" : "grid"
+  const intent = typeof window === "undefined" ? "" : window.sessionStorage.getItem("genevin.demo.intent") ?? ""
 
   const query = {
     q,
@@ -27,6 +39,7 @@ export function DiscoverPage() {
     city: read(params, "city"),
     need: read(params, "need"),
     page: Number(read(params, "page") || "1"),
+    pageSize: 12,
   }
   const result = useStoreQuery(`discover:${params.toString()}`, (store) => store.searchStartups(query))
 
@@ -40,123 +53,108 @@ export function DiscoverPage() {
     })
   }
 
-  function pageHref(pageNumber: number): string {
-    const next = new URLSearchParams(params)
-    if (pageNumber <= 1) next.delete("page")
-    else next.set("page", String(pageNumber))
-    const text = next.toString()
-    return text ? `/?${text}` : "/"
-  }
-
-  const filtered = ["q", "sector", "stage", "city", "need", "page"].some((key) => params.get(key))
-
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-4xl">Discover startups</h1>
+        <h1 className="text-3xl">Explore startups</h1>
         <p className="max-w-2xl text-muted-foreground">
-          Read pitches from student founders and small businesses. No account is required. {brand.selfReported} means the founder wrote it.
+          {intents[intent] ?? "Published pitches only. A draft never appears here, and a public link to a draft does not open."}
         </p>
       </div>
       <form
         className="flex flex-col gap-3 sm:flex-row"
         onSubmit={(event) => {
           event.preventDefault()
-          setFilter("q", draft)
+          setFilter("q", draft.trim())
         }}
       >
-        <div className="grow space-y-1">
-          <Label htmlFor="search">Search</Label>
-          <Input id="search" value={draft} onChange={(event) => setDraft(event.target.value)} />
-        </div>
-        <Button type="submit" className="sm:self-end">
+        <Label htmlFor="q" className="sr-only">
           Search
-        </Button>
+        </Label>
+        <Input id="q" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Search by name, city, or problem" />
+        <Button type="submit">Search</Button>
       </form>
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="space-y-1">
-          <Label htmlFor="sector">Sector</Label>
-          <Select id="sector" value={query.sector} onChange={(event) => setFilter("sector", event.target.value)}>
-            <option value="">Any sector</option>
-            {SECTORS.map((sector) => (
-              <option key={sector}>{sector}</option>
-            ))}
-          </Select>
+      <details className="rounded-2xl border border-border bg-card p-4 md:open" open>
+        <summary className="cursor-pointer text-sm font-medium md:hidden">Filters</summary>
+        <div className="mt-3 grid gap-3 md:mt-0 md:grid-cols-4">
+          <Field label="Industry" name="sector" value={query.sector} options={SECTORS} onChange={setFilter} />
+          <Field label="Location" name="city" value={query.city} options={CITIES} onChange={setFilter} />
+          <Field label="Stage" name="stage" value={query.stage} options={STAGES} onChange={setFilter} />
+          <Field label="Looking for" name="need" value={query.need} options={NEEDS} onChange={setFilter} />
         </div>
-        <div className="space-y-1">
-          <Label htmlFor="stage">Stage</Label>
-          <Select id="stage" value={query.stage} onChange={(event) => setFilter("stage", event.target.value)}>
-            <option value="">Any stage</option>
-            {STAGES.map((stage) => (
-              <option key={stage}>{stage}</option>
-            ))}
-          </Select>
-        </div>
-        <div className="space-y-1">
-          <Label htmlFor="city">City</Label>
-          <Select id="city" value={query.city} onChange={(event) => setFilter("city", event.target.value)}>
-            <option value="">Any city</option>
-            {CITIES.map((city) => (
-              <option key={city}>{city}</option>
-            ))}
-          </Select>
-        </div>
-        <div className="space-y-1">
-          <Label htmlFor="need">Need</Label>
-          <Select id="need" value={query.need} onChange={(event) => setFilter("need", event.target.value)}>
-            <option value="">Any need</option>
-            {NEEDS.map((need) => (
-              <option key={need}>{need}</option>
-            ))}
-          </Select>
-        </div>
+      </details>
+      <div className="flex flex-wrap items-center gap-2">
+        <Button size="sm" variant={blind ? "default" : "outline"} aria-pressed={blind} onClick={() => setFilter("blind", blind ? "" : "1")}>
+          {blind ? "Showing the work, not the name" : "Blind read"}
+        </Button>
+        <Button size="sm" variant={layout === "grid" ? "default" : "outline"} onClick={() => setFilter("view", "")}>
+          Grid
+        </Button>
+        <Button size="sm" variant={layout === "list" ? "default" : "outline"} onClick={() => setFilter("view", "list")}>
+          List
+        </Button>
       </div>
-      {filtered ? (
-        <Link to="/" className="inline-block text-sm text-primary underline">
-          Clear filters
-        </Link>
-      ) : null}
       <QueryGate {...result}>
-        {(page) => (
-          <div className="space-y-4">
-            <p className="text-sm text-muted-foreground">
-              {page.total === 0 ? "No published startups match." : `${page.total} published ${page.total === 1 ? "startup" : "startups"}`}
-            </p>
-            {page.items.length === 0 ? (
-              <EmptyMessage title="No startups on this page">
-                {filtered ? <Link to="/">Clear filters</Link> : "Published startups will show up here."}
-              </EmptyMessage>
-            ) : (
-              <div className="space-y-4">
+        {(page) =>
+          page.items.length === 0 ? (
+            <EmptyMessage title="No published startups match">
+              Clear a filter or search a broader word. Drafts are not included.
+            </EmptyMessage>
+          ) : (
+            <div className="space-y-4">
+              <div className={layout === "grid" ? "grid gap-4 md:grid-cols-2 xl:grid-cols-3" : "space-y-4"}>
                 {page.items.map((startup) => (
-                  <StartupCard key={startup.id} startup={startup} />
+                  <StartupCard key={startup.id} startup={startup} blind={blind} layout={layout} />
                 ))}
               </div>
-            )}
-            {page.total > page.pageSize ? (
-              <nav aria-label="Pages" className="flex items-center gap-4 text-sm">
-                {page.page > 1 ? (
-                  <Link to={pageHref(page.page - 1)} className="underline">
+              <div className="flex items-center justify-between text-sm">
+                <p className="text-muted-foreground">
+                  Page {page.page} · {page.total} published
+                </p>
+                <div className="flex gap-2">
+                  <Button size="sm" variant="outline" disabled={page.page <= 1} onClick={() => setFilter("page", String(page.page - 1))}>
                     Previous
-                  </Link>
-                ) : (
-                  <span className="text-muted-foreground">Previous</span>
-                )}
-                <span>
-                  Page {page.page} of {Math.ceil(page.total / page.pageSize)}
-                </span>
-                {page.page * page.pageSize < page.total ? (
-                  <Link to={pageHref(page.page + 1)} className="underline">
+                  </Button>
+                  <Button
+                    size="sm"
+                    variant="outline"
+                    disabled={page.page * page.pageSize >= page.total}
+                    onClick={() => setFilter("page", String(page.page + 1))}
+                  >
                     Next
-                  </Link>
-                ) : (
-                  <span className="text-muted-foreground">Next</span>
-                )}
-              </nav>
-            ) : null}
-          </div>
-        )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          )
+        }
       </QueryGate>
+    </div>
+  )
+}
+
+function Field({
+  label,
+  name,
+  value,
+  options,
+  onChange,
+}: {
+  label: string
+  name: string
+  value: string
+  options: readonly string[]
+  onChange: (name: string, value: string) => void
+}) {
+  return (
+    <div className="space-y-1">
+      <Label htmlFor={name}>{label}</Label>
+      <Select id={name} value={value} onChange={(event) => onChange(name, event.target.value)}>
+        <option value="">Any</option>
+        {options.map((option) => (
+          <option key={option}>{option}</option>
+        ))}
+      </Select>
     </div>
   )
 }

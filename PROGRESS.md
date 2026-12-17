@@ -24,6 +24,16 @@ Commands were run in this repository on 17 Dec 2026.
 - `npm run preview` was not used as the product check, because the production build intentionally omits the demo.
 - Cloudflare or any other deploy. No paid service was enabled.
 
+## Phase 0 visual prototype
+
+- Home page, sign-in with a fictional person, discovery dashboard, startup profile with passport and progress tabs, multi-step publish form, investor reading desk, opportunities, inbox, and mobile layout.
+- Royal blue and navy design system, original G mark, and generated WebP photographs in `public/media`.
+- AgroSense remains an unpublished draft. The public spotlight is Axion Robotics.
+- Bookmarks and the investor note stay in this browser. They are not a server account.
+- Screenshots of the running UI are in `design-preview/`.
+
+Waiting for design approval before Phase 1 (real accounts and a hosted database).
+
 ## Next step
 
-Create a free Supabase project when you want hosted accounts, apply `supabase/migrations/001_init.sql`, and only then connect the public URL and publishable key. Until that exists, use `npm run dev` for the local demo.
+Do not connect Supabase or deploy until the visual prototype is approved. After approval, create a free Supabase project, apply `supabase/migrations/001_init.sql`, and only then add the public URL and publishable key.

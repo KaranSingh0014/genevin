@@ -1,9 +1,10 @@
 /** Product name and the sentences that define Genevin. UI copy imports this module. */
 export const brand = {
   name: "Genevin",
-  tagline: "Publish a short pitch. Get a useful introduction.",
+  tagline: "Where ideas become ventures.",
+  alternate: "Discover. Validate. Build. Grow.",
   description:
-    "Genevin helps student founders and small businesses in India publish a short pitch and reach a useful introduction.",
+    "Genevin helps student founders and small businesses in India publish a short pitch, show their progress, and reach a useful introduction.",
   demoBanner: "Local demo. Every person, startup, and opportunity here is fictional.",
   hostedUnused:
     "Hosted keys are present in this environment, but this build does not connect to them. The demo cannot send a real request.",

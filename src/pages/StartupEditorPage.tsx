@@ -38,6 +38,8 @@ function Editor() {
   const [error, setError] = useState<string | null>(null)
   const [notice, setNotice] = useState<string | null>(routedNotice ?? null)
   const [pending, setPending] = useState<SaveIntent | "unpublish" | null>(null)
+  const [step, setStep] = useState(0)
+  const steps = ["Basics", "The business", "What you need", "Preview"]
   usePageTitle(startupId ? "Edit startup" : "Publish a startup")
 
   useEffect(() => {
@@ -123,12 +125,27 @@ function Editor() {
         <h1 className="text-4xl">{startupId ? "Edit startup" : "Publish a startup"}</h1>
         {status ? <Badge>{status === "published" ? "Published" : "Draft"}</Badge> : null}
       </div>
+      <ol className="flex flex-wrap gap-2">
+        {steps.map((label, index) => (
+          <li key={label}>
+            <button
+              type="button"
+              className={index === step ? "rounded-full bg-accent px-3 py-1 text-sm text-accent-foreground" : "rounded-full border border-border px-3 py-1 text-sm"}
+              onClick={() => setStep(index)}
+            >
+              {index + 1}. {label}
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p className="text-sm text-muted-foreground">An idea-stage pitch can be published before a product or a registered company exists. Photographs and private files are not uploaded in this demo.</p>
       {notice ? <StatusMessage>{notice}</StatusMessage> : null}
       {error ? (
         <p role="alert" className="text-sm text-destructive">
           {error}
         </p>
       ) : null}
+      <div className={step === 0 ? "space-y-4" : "hidden"}>
       <div className="space-y-1">
         <Label htmlFor="name">Name</Label>
         <Input id="name" required maxLength={80} value={form.name} onChange={(event) => patch({ name: event.target.value })} />
@@ -137,6 +154,8 @@ function Editor() {
         <Label htmlFor="pitch">One-line pitch</Label>
         <Input id="pitch" maxLength={140} value={form.pitch} onChange={(event) => patch({ pitch: event.target.value })} />
       </div>
+      </div>
+      <div className={step === 1 ? "space-y-4" : "hidden"}>
       <div className="space-y-1">
         <Label htmlFor="problem">Problem</Label>
         <Textarea id="problem" maxLength={2000} value={form.problem} onChange={(event) => patch({ problem: event.target.value })} />
@@ -145,7 +164,8 @@ function Editor() {
         <Label htmlFor="solution">Solution</Label>
         <Textarea id="solution" maxLength={2000} value={form.solution} onChange={(event) => patch({ solution: event.target.value })} />
       </div>
-      <div className="grid gap-3 sm:grid-cols-3">
+      </div>
+      <div className={step === 0 ? "grid gap-3 sm:grid-cols-3" : "hidden"}>
         <div className="space-y-1">
           <Label htmlFor="edit-sector">Sector</Label>
           <Select id="edit-sector" value={form.sector} onChange={(event) => patch({ sector: event.target.value })}>
@@ -174,7 +194,7 @@ function Editor() {
           </Select>
         </div>
       </div>
-      <fieldset className="space-y-2">
+      <fieldset className={step === 2 ? "space-y-2" : "hidden"}>
         <legend className="text-sm font-medium">Current needs</legend>
         {NEEDS.map((need) => (
           <label key={need} className="flex items-center gap-2">
@@ -191,11 +211,33 @@ function Editor() {
           </label>
         ))}
       </fieldset>
-      <div className="space-y-1">
+      <div className={step === 0 ? "space-y-1" : "hidden"}>
         <Label htmlFor="demo">Public demo link, optional</Label>
         <Input id="demo" type="url" inputMode="url" maxLength={300} placeholder="https://" value={form.demoUrl} onChange={(event) => patch({ demoUrl: event.target.value })} />
       </div>
+      {step === 3 ? (
+        <div className="space-y-2 rounded-2xl border border-border bg-card p-4">
+          <h2 className="text-xl">{form.name || "Untitled"}</h2>
+          <p>{form.pitch || "Add a one-line pitch."}</p>
+          <p className="text-sm text-muted-foreground">
+            {form.sector || "Sector"} · {form.city || "City"} · {form.stage || "Stage"}
+          </p>
+          <p>{form.problem}</p>
+          <p>{form.solution}</p>
+          <p className="text-sm">Public fields are the name, pitch, problem, solution, sector, stage, city, needs, and demo link. Your email stays on your profile.</p>
+        </div>
+      ) : null}
       <div className="flex flex-wrap gap-3">
+        {step < 3 ? (
+          <Button type="button" onClick={() => setStep((value) => value + 1)}>
+            Continue
+          </Button>
+        ) : null}
+        {step > 0 ? (
+          <Button type="button" variant="outline" onClick={() => setStep((value) => value - 1)}>
+            Back
+          </Button>
+        ) : null}
         {status === "published" ? (
           <Button type="submit" disabled={pending !== null}>
             {pending === "keep" ? "Saving…" : "Save changes"}
