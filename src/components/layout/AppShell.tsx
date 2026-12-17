@@ -11,7 +11,7 @@ import {
   Search,
   Settings,
   Sparkles,
-} from "lucide-react"
+} from "../icons.tsx"
 import type { FormEvent, ReactNode } from "react"
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom"
 import { brand } from "../../config/brand.ts"

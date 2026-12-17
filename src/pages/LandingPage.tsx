@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react"
+import { ArrowRight } from "../components/icons.tsx"
 import { Link } from "react-router-dom"
 import { brand } from "../config/brand.ts"
 import { HERO_PHOTO, SPOTLIGHT_ID, catalogFor } from "../demo/catalog.ts"

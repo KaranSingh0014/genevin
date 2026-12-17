@@ -1,4 +1,4 @@
-import { Bookmark } from "lucide-react"
+import { Bookmark } from "../icons.tsx"
 import { Link } from "react-router-dom"
 import { brand } from "../../config/brand.ts"
 import { catalogFor } from "../../demo/catalog.ts"

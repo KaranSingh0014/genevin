@@ -1,6 +1,6 @@
 # Genevin design system
 
-The interface uses Inter for text and Manrope for headings. Icons are Lucide. Corners on cards and buttons are 14–20px.
+The interface uses Inter for text and Manrope for headings. Icons are small original strokes in `src/components/icons.tsx`. Corners on cards and buttons are 14–20px.
 
 ## Colour
 
