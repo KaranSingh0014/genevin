@@ -47,6 +47,11 @@ export const DEMO_DB_KEY = "genevin.demo.db.v2"
 export const DEMO_SESSION_KEY = "genevin.demo.session.v1"
 
 export type LocalStore = {
+  readonly backend: "demo" | "hosted"
+  whenReady(): Promise<void>
+  signIn(email: string, password: string): Promise<void>
+  signUp(input: { email: string; password: string; displayName: string }): Promise<{ needsEmailConfirm: boolean }>
+  signInWithGoogle(): Promise<void>
   subscribe(listener: () => void): () => void
   notifyExternalChange(): void
   currentActor(): Profile | null
@@ -291,7 +296,23 @@ export function createLocalStore(options: { db: Kv; session: Kv; now?: () => str
     return request.fromUserId === actor.id || request.toUserId === actor.id
   }
 
+  const hostedOnly = () => {
+    throw new StoreError("invalid", "Email sign-in is for a hosted project. This tab is the local demo.")
+  }
+
   return {
+    backend: "demo",
+    async whenReady() {},
+    async signIn() {
+      hostedOnly()
+    },
+    async signUp() {
+      hostedOnly()
+      return { needsEmailConfirm: false }
+    },
+    async signInWithGoogle() {
+      hostedOnly()
+    },
     subscribe(listener) {
       listeners.add(listener)
       return () => listeners.delete(listener)

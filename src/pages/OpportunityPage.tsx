@@ -59,8 +59,19 @@ function ProposalPanel({ opportunityId, ownerId }: { opportunityId: string; owne
     return (
       <section className="space-y-3">
         <h2 className="text-2xl">Respond with a startup</h2>
-        <p>Choose a fictional demo identity to send a private proposal.</p>
-        <DemoIdentityPicker />
+        {store.backend === "hosted" ? (
+          <p>
+            <Link className="text-primary underline" to="/start">
+              Sign in
+            </Link>{" "}
+            to send a private proposal.
+          </p>
+        ) : (
+          <>
+            <p>Choose a fictional demo identity to send a private proposal.</p>
+            <DemoIdentityPicker />
+          </>
+        )}
       </section>
     )
   }

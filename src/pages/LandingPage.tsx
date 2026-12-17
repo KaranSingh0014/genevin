@@ -2,6 +2,7 @@ import { ArrowRight } from "../components/icons.tsx"
 import { Link } from "react-router-dom"
 import { brand } from "../config/brand.ts"
 import { HERO_PHOTO, SPOTLIGHT_ID, catalogFor } from "../demo/catalog.ts"
+import { useStore } from "../data/store-context.tsx"
 import { usePageTitle } from "../hooks/usePageTitle.ts"
 import { useStoreQuery } from "../hooks/useStoreQuery.ts"
 import { Logo } from "../components/brand/Logo.tsx"
@@ -24,18 +25,29 @@ const steps = [
   { title: "Talk", body: "A private thread opens only after the founder accepts. A third person cannot read it." },
 ]
 
-const questions = [
-  { q: "Does Genevin take investment or a commission?", a: brand.noMoney },
-  { q: "Are these startups real?", a: brand.demoBanner + " Nothing here is a live company filing." },
-  { q: "When can two people message?", a: "Only after the recipient accepts an introduction or a proposal. Accepting does not share a pitch deck." },
-  { q: "What does a reviewed milestone mean?", a: "In this demo, “Demonstration review” is a sample label. It is not an audit, and it does not prove a business claim." },
-]
-
 export function LandingPage() {
   usePageTitle("Home")
-  const feed = useStoreQuery("landing-feed", (store) => store.searchStartups({ pageSize: 6 }))
-  const spotlight = catalogFor(SPOTLIGHT_ID)
-  const featured = feed.data?.items.find((item) => item.id === SPOTLIGHT_ID) ?? feed.data?.items[0]
+  const { store } = useStore()
+  const demo = store.backend === "demo"
+  const feed = useStoreQuery("landing-feed", (current) => current.searchStartups({ pageSize: 6 }))
+  const featured = (demo ? feed.data?.items.find((item) => item.id === SPOTLIGHT_ID) : undefined) ?? feed.data?.items[0]
+  const spotlight = featured ? catalogFor(featured.id) : null
+  const questions = [
+    { q: "Does Genevin take investment or a commission?", a: brand.noMoney },
+    {
+      q: "Are these startups real?",
+      a: demo
+        ? brand.demoBanner + " Nothing here is a live company filing."
+        : "A published startup is what its founder wrote. Genevin does not verify the claim.",
+    },
+    { q: "When can two people message?", a: "Only after the recipient accepts an introduction or a proposal. Accepting does not share a pitch deck." },
+    {
+      q: "What does a reviewed milestone mean?",
+      a: demo
+        ? "In this demo, “Demonstration review” is a sample label. It is not an audit, and it does not prove a business claim."
+        : "A milestone is self-reported by the founder. It is not an audit, and it does not prove a business claim.",
+    },
+  ]
 
   return (
     <div className="min-h-screen bg-background">
@@ -62,9 +74,11 @@ export function LandingPage() {
           </div>
         </div>
       </header>
-      <p role="note" className="bg-accent px-4 py-2 text-center text-sm text-accent-foreground">
-        {brand.demoBanner}
-      </p>
+      {demo ? (
+        <p role="note" className="bg-accent px-4 py-2 text-center text-sm text-accent-foreground">
+          {brand.demoBanner}
+        </p>
+      ) : null}
       <main>
         <section className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 lg:grid-cols-2 lg:py-16">
           <div className="space-y-5">
@@ -99,9 +113,13 @@ export function LandingPage() {
               See the feed <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          {featured && spotlight ? (
+          {featured ? (
             <article className="grid overflow-hidden rounded-[20px] border border-border bg-card shadow-sm lg:grid-cols-[1.4fr_1fr]">
-              <img src={spotlight.photo} alt={spotlight.photoAlt} className="h-64 w-full object-cover lg:h-full" />
+              {spotlight ? (
+                <img src={spotlight.photo} alt={spotlight.photoAlt} className="h-64 w-full object-cover lg:h-full" />
+              ) : (
+                <div className="flex h-64 items-center justify-center bg-accent font-display text-5xl text-primary lg:h-full">{featured.name.slice(0, 1)}</div>
+              )}
               <div className="space-y-3 p-6">
                 <p className="text-xs font-medium tracking-wide text-primary">STARTUP SPOTLIGHT</p>
                 <h3 className="text-3xl">{featured.name}</h3>

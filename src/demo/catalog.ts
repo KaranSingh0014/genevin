@@ -1,5 +1,3 @@
-import { DEMO_IDS } from "../data/seed.ts"
-
 export type ReviewLabel = "Self-reported" | "Demonstration review"
 
 export type CatalogMilestone = {
@@ -28,9 +26,21 @@ export type StartupCatalog = {
 
 const reviewNote = "Sample label for this demo. It is not an independent audit."
 
-export const SPOTLIGHT_ID = DEMO_IDS.kiln
+const DEMO_IDS = {
+  agrosense: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1",
+  kiln: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb2",
+  classrelay: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb3",
+  coldroute: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb4",
+  yard: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb5",
+  bazaar: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb6",
+  loom: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb7",
+} as const
 
-const catalog: Record<string, StartupCatalog> = {
+export const SPOTLIGHT_ID = DEMO_IDS.kiln
+export const SKYPLOT_ID = DEMO_IDS.loom
+
+const catalog: Record<string, StartupCatalog> = import.meta.env.DEV
+  ? {
   [DEMO_IDS.agrosense]: {
     photo: "/media/agrosense-field.webp",
     photoAlt: "A white soil-moisture sensor standing in a green field at sunrise.",
@@ -139,7 +149,8 @@ const catalog: Record<string, StartupCatalog> = {
       { date: "2026-10-12", title: "One vineyard flight mapped two blocks", body: "The grower received the map.", review: "Self-reported" },
     ],
   },
-}
+    }
+  : {}
 
 export function catalogFor(startupId: string): StartupCatalog | null {
   return catalog[startupId] ?? null

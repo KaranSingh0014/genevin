@@ -44,6 +44,34 @@ export function IdentityMenu() {
   const actor = useActor()
   const detailsRef = useRef<HTMLDetailsElement>(null)
 
+  if (store.backend === "hosted") {
+    return (
+      <details ref={detailsRef} className="relative">
+        <summary className="h-11 cursor-pointer list-none rounded-[14px] border border-border bg-card px-3 py-2 text-sm">
+          <span className="sm:hidden">{actor ? actor.displayName.split(" ")[0] : "Account"}</span>
+          <span className="hidden sm:inline">{actor ? actor.displayName : "Sign in"}</span>
+        </summary>
+        <div className="absolute right-0 z-30 mt-2 w-72 rounded-lg border border-border bg-card p-3 shadow-lg">
+          {actor ? (
+            <>
+              <p className="mb-2 text-sm text-muted-foreground">Signed in. Your email stays private.</p>
+              <Link to="/profile" className="inline-block text-sm underline" onClick={closeMenu}>
+                Edit profile
+              </Link>
+              <button type="button" className="mt-2 block text-sm underline" onClick={() => void store.leaveDemoSession()}>
+                Sign out
+              </button>
+            </>
+          ) : (
+            <Link to="/start" className="text-sm underline" onClick={closeMenu}>
+              Sign in or create an account
+            </Link>
+          )}
+        </div>
+      </details>
+    )
+  }
+
   function closeMenu() {
     if (detailsRef.current) detailsRef.current.open = false
   }

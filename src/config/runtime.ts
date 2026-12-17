@@ -1,8 +1,10 @@
-/** Production builds do not offer the local demo. Hosted Supabase is not connected in this build. */
+import { supabaseConfig } from "../data/supabase-client.ts"
+
+/** The fictional demo is available only while developing, and only when no hosted project is configured. */
 export function isDemoBuild(): boolean {
-  return import.meta.env.DEV
+  return import.meta.env.DEV && supabaseConfig() === null
 }
 
 export function hostedKeysPresent(): boolean {
-  return Boolean(import.meta.env.VITE_SUPABASE_URL || import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY)
+  return supabaseConfig() !== null
 }

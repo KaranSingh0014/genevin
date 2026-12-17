@@ -15,8 +15,7 @@ import {
 import type { FormEvent, ReactNode } from "react"
 import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom"
 import { brand } from "../../config/brand.ts"
-import { hostedKeysPresent } from "../../config/runtime.ts"
-import { useActor } from "../../data/store-context.tsx"
+import { useActor, useStore } from "../../data/store-context.tsx"
 import { useStoreQuery } from "../../hooks/useStoreQuery.ts"
 import { cn } from "../../lib/utils.ts"
 import { Logo } from "../brand/Logo.tsx"
@@ -70,6 +69,7 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 
 export function AppShell() {
   const actor = useActor()
+  const { store } = useStore()
   const navigate = useNavigate()
   const location = useLocation()
   const feed = location.pathname === "/discover" && location.search.includes("view=list")
@@ -147,10 +147,11 @@ export function AppShell() {
           </Link>
           <IdentityMenu />
         </header>
-        <p role="note" className="bg-accent px-4 py-2 text-center text-sm text-accent-foreground">
-          {brand.demoBanner}
-          {hostedKeysPresent() ? ` ${brand.hostedUnused}` : ""}
-        </p>
+        {store.backend === "demo" ? (
+          <p role="note" className="bg-accent px-4 py-2 text-center text-sm text-accent-foreground">
+            {brand.demoBanner}
+          </p>
+        ) : null}
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">
           <Outlet />
         </main>

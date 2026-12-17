@@ -2,38 +2,29 @@
 
 ## Done
 
-- Local demo of discovery, startup drafts and publishing, introduction requests, private messages, opportunities, and proposals.
-- Permission checks live in the local data adapter and are covered by automated tests.
-- Production build shows setup instructions and does not contain the fictional demo.
-- SQL migration, `.env.example`, and Cloudflare asset config are in the repo and were not applied or deployed.
+- Phase 0 visual prototype, approved.
+- Phase 1 connection: email and password accounts, profiles, startup drafts and publishing, progress notes, introduction requests, opportunities, proposals, and messages go to Supabase when the two public settings are present.
+- The fictional demo still runs in development when those settings are blank. It is not included in a production build.
+- Row level security migrations `001_init.sql` and `002_thread_touch.sql`.
+- Local PostgreSQL permission checks with three separate accounts.
 
 ## Evidence
 
-Commands were run in this repository on 17 Dec 2026.
+Commands were run in this repository on 18 Dec 2026.
 
-- `npx vitest run` — 5 tests passed.
-- `npx tsc -b --pretty false` — exited 0, no type errors.
-- `npx oxlint` — exited 0. Warnings only: React Fast Refresh exports in `src/components/ui/button.tsx` and `src/data/store-context.tsx`, and `react(set-state-in-effect)` / `react(refs)` on the demo query hook, discover search box, startup editor load, and store provider. These did not fail the command.
-- `npm run build` — succeeded. `dist` does not contain “Ananya Shah” or “AgroSense”.
-- Dev server: `npm run dev -- --host 127.0.0.1 --port 5173` printed `Local: http://127.0.0.1:5173/`.
-- Headless Chrome walked the main paths: AgroSense hidden before publish, public draft link refused, Ananya published, Rohan filtered and requested an introduction, Ananya accepted, both people saw messages after refresh, Kabir could not open the thread or edit the startup, Rohan could not read Ananya’s irrigation proposal, and the feed did not overflow horizontally at 375px or 1440px.
+- `bash scripts/test-rls.sh` — printed `rls checks passed`. A draft stayed hidden, a published startup was visible, a reader could not read the founder's email, a self-introduction was refused, a duplicate request was refused, a message before acceptance was refused, an outsider could not read the thread or the proposal, and a proposal after close was refused.
+- `npm test` — 5 tests passed.
+- `npm run typecheck` — exited 0.
+- `npm run lint` — exited 0, with the existing React warnings.
+- Production build with blank settings — setup page only. The bundle did not contain `Ananya Shah` or `example.com`.
+- Production build with placeholder public settings — hosted bundle did not contain the demo people or demo emails.
 
 ## Not run
 
-- Supabase migrations, Google sign-in, and row-level-security checks against a real project. No credentials were available.
-- `npm run preview` was not used as the product check, because the production build intentionally omits the demo.
-- Cloudflare or any other deploy. No paid service was enabled.
-
-## Phase 0 visual prototype
-
-- Home page, sign-in with a fictional person, discovery dashboard, startup profile with passport and progress tabs, multi-step publish form, investor reading desk, opportunities, inbox, and mobile layout.
-- Royal blue and navy design system, original G mark, and generated WebP photographs in `public/media`.
-- AgroSense remains an unpublished draft. The public spotlight is Axion Robotics.
-- Bookmarks and the investor note stay in this browser. They are not a server account.
-- Screenshots of the running UI are in `design-preview/`.
-
-Waiting for design approval before Phase 1 (real accounts and a hosted database).
+- A live Supabase project. The project URL and publishable key have to be created by the person using the app. They were not available here, and they should not be pasted into chat.
+- Google sign-in. The button is present. It works only after the Google provider is turned on.
+- Deploy. No paid service was enabled.
 
 ## Next step
 
-Do not connect Supabase or deploy until the visual prototype is approved. After approval, create a free Supabase project, apply `supabase/migrations/001_init.sql`, and only then add the public URL and publishable key.
+Create the free Supabase project, run the two SQL files, put the two public settings in `.env.local`, and restart the development server. The steps are in `README.md`.

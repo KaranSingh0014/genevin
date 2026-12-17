@@ -42,8 +42,19 @@ function IntroPanel({ startupId, ownerId }: { startupId: string; ownerId: string
       <h2 className="text-2xl">Request introduction</h2>
       {!actor ? (
         <div className="space-y-3">
-          <p>Choose a fictional demo identity to send a request. This does not create an account.</p>
-          <DemoIdentityPicker />
+          {store.backend === "hosted" ? (
+            <p>
+              <Link className="text-primary underline" to="/start">
+                Sign in
+              </Link>{" "}
+              to send a request.
+            </p>
+          ) : (
+            <>
+              <p>Choose a fictional demo identity to send a request. This does not create an account.</p>
+              <DemoIdentityPicker />
+            </>
+          )}
         </div>
       ) : (
         <QueryGate {...mine}>

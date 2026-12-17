@@ -6,8 +6,7 @@ export const brand = {
   description:
     "Genevin helps student founders and small businesses in India publish a short pitch, show their progress, and reach a useful introduction.",
   demoBanner: "Local demo. Every person, startup, and opportunity here is fictional.",
-  hostedUnused:
-    "Hosted keys are present in this environment, but this build does not connect to them. The demo cannot send a real request.",
+  hostedUnused: "This copy is connected to your Supabase project. The fictional demo is off.",
   selfReported: "Self-reported",
   pilotBudgetLabel: "Pilot budget (not an investment offer)",
   noMoney:
