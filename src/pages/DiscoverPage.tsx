@@ -56,7 +56,7 @@ export function DiscoverPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl">Explore startups</h1>
+        <h1 className="text-4xl sm:text-5xl">Explore startups</h1>
         <p className="max-w-2xl text-muted-foreground">
           {intents[intent] ?? "Published pitches only. A draft never appears here, and a public link to a draft does not open."}
         </p>

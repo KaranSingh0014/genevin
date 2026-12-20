@@ -48,8 +48,8 @@ function SideLink({ to, label, icon: Icon, end }: { to: string; label: string; i
       className={({ isActive }) => {
         const active = label === "Startup feed" ? feed : label === "Discover" ? isActive && !feed : isActive
         return cn(
-          "flex items-center gap-2 rounded-[14px] px-3 py-2 text-sm text-muted-foreground",
-          active && "bg-accent font-medium text-accent-foreground",
+          "flex items-center gap-2 rounded-[14px] px-3 py-2 text-sm text-muted-foreground transition",
+          active && "bg-primary font-medium text-primary-foreground shadow-[0_8px_24px_color-mix(in_srgb,var(--primary)_35%,transparent)]",
         )
       }}
     >

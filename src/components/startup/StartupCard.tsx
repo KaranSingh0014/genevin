@@ -18,7 +18,7 @@ export function StartupCard({ startup, blind = false, layout = "grid" }: { start
   const card = (
     <article
       className={cn(
-        "lift-card group relative flex overflow-hidden rounded-2xl border border-border bg-card shadow-sm",
+        "lift-card group relative flex overflow-hidden rounded-[24px] border border-border bg-card shadow-sm",
         layout === "list" ? "flex-col sm:flex-row" : "flex-col",
       )}
     >
@@ -32,10 +32,10 @@ export function StartupCard({ startup, blind = false, layout = "grid" }: { start
             alt={catalog.photoAlt}
             loading="lazy"
             decoding="async"
-            className={cn("photo-zoom w-full object-cover", layout === "list" ? "h-44 sm:h-full" : "h-44")}
+            className={cn("photo-zoom w-full object-cover", layout === "list" ? "h-52 sm:h-full" : "h-52")}
           />
         ) : (
-          <div className="flex h-44 items-center justify-center font-display text-3xl text-primary">{startup.name.slice(0, 1)}</div>
+          <div className="flex h-52 items-center justify-center font-display text-4xl text-primary">{startup.name.slice(0, 1)}</div>
         )}
         <span className="sr-only">Open {title}</span>
       </Link>
@@ -82,5 +82,5 @@ export function StartupCard({ startup, blind = false, layout = "grid" }: { start
   )
 
   if (layout === "list") return card
-  return <Tilt className="overflow-hidden rounded-2xl">{card}</Tilt>
+  return <Tilt className="overflow-hidden rounded-[24px]">{card}</Tilt>
 }

@@ -22,7 +22,34 @@
   --color-ring: var(--ring);
 }
 
-:root {
+:root,
+.dark {
+  color-scheme: dark;
+  --background: #070b16;
+  --foreground: #f4f7ff;
+  --card: #10182a;
+  --card-foreground: #f4f7ff;
+  --primary: #7ea2ff;
+  --primary-foreground: #071018;
+  --secondary: #162033;
+  --secondary-foreground: #f4f7ff;
+  --muted: #162033;
+  --muted-foreground: #b7c3d6;
+  --accent: #1a2744;
+  --accent-foreground: #dbe4ff;
+  --destructive: #ffb4b4;
+  --border: #243149;
+  --ring: #7ea2ff;
+  --success: #3dbe98;
+  --warning: #f5b942;
+  --navy: #f4f7ff;
+}
+
+html.light body {
+  background: var(--background);
+}
+
+.light {
   color-scheme: light;
   --background: #f7f8fb;
   --foreground: #141d30;
@@ -44,32 +71,13 @@
   --navy: #101828;
 }
 
-.dark {
-  color-scheme: dark;
-  --background: #0b1019;
-  --foreground: #f1f5fe;
-  --card: #161e2b;
-  --card-foreground: #f1f5fe;
-  --primary: #8ea8ff;
-  --primary-foreground: #101828;
-  --secondary: #1c2636;
-  --secondary-foreground: #f1f5fe;
-  --muted: #1c2636;
-  --muted-foreground: #b7c3d6;
-  --accent: #243156;
-  --accent-foreground: #dbe4ff;
-  --destructive: #ffb4b4;
-  --border: #293449;
-  --ring: #8ea8ff;
-  --success: #3dbe98;
-  --warning: #f5b942;
-  --navy: #f1f5fe;
-}
-
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--background);
+  background:
+    radial-gradient(900px 480px at 12% -8%, rgb(41 79 234 / 0.28), transparent 58%),
+    radial-gradient(700px 420px at 92% 8%, rgb(56 189 248 / 0.12), transparent 50%),
+    var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
   font-size: 1rem;
@@ -107,9 +115,166 @@ summary:focus-visible {
   position: relative;
   isolation: isolate;
   background:
-    radial-gradient(1200px 500px at 10% -10%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 60%),
-    radial-gradient(900px 420px at 100% 0%, color-mix(in srgb, var(--accent) 80%, transparent), transparent 55%),
+    radial-gradient(900px 420px at 0% 0%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 58%),
+    radial-gradient(700px 360px at 100% 8%, color-mix(in srgb, #38bdf8 16%, transparent), transparent 52%),
     var(--background);
+}
+
+.night {
+  --background: #070b16;
+  --foreground: #f4f7ff;
+  --card: #10182a;
+  --card-foreground: #f4f7ff;
+  --primary: #7ea2ff;
+  --primary-foreground: #071018;
+  --secondary: #162033;
+  --secondary-foreground: #f4f7ff;
+  --muted: #162033;
+  --muted-foreground: #b7c3d6;
+  --accent: #1a2744;
+  --accent-foreground: #dbe4ff;
+  --border: #243149;
+  --ring: #7ea2ff;
+  color-scheme: dark;
+  background:
+    radial-gradient(900px 480px at 12% -8%, rgb(41 79 234 / 0.38), transparent 58%),
+    radial-gradient(700px 420px at 92% 8%, rgb(56 189 248 / 0.18), transparent 50%),
+    #070b16;
+  color: var(--foreground);
+}
+
+.night .glass {
+  background: rgb(10 16 30 / 0.72);
+  border-color: rgb(255 255 255 / 0.08);
+}
+
+.display-xl {
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.gradient-word {
+  background: linear-gradient(90deg, #9db4ff, #67e8f9 55%, #c4b5fd);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pointer-glow {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(420px circle at var(--px, 70%) var(--py, 30%), rgb(126 162 255 / 0.22), transparent 46%);
+}
+
+.floor-grid {
+  pointer-events: none;
+  position: absolute;
+  inset: auto 0 -20% 0;
+  height: 55%;
+  background-image:
+    linear-gradient(rgb(126 162 255 / 0.18) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(126 162 255 / 0.18) 1px, transparent 1px);
+  background-size: 48px 48px;
+  transform: perspective(500px) rotateX(62deg);
+  transform-origin: center top;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.deck {
+  position: relative;
+  min-height: 28rem;
+  perspective: 1200px;
+}
+
+.deck-back,
+.deck-mid {
+  position: absolute;
+  border-radius: 28px;
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+
+.deck-back {
+  inset: 28px 8px 8px 36px;
+  background: linear-gradient(160deg, #1d4ed8, #0f172a);
+  transform: rotate(8deg);
+  opacity: 0.7;
+}
+
+.deck-mid {
+  inset: 16px 28px 18px 8px;
+  background: linear-gradient(160deg, #0ea5e9, #1e1b4b);
+  transform: rotate(-6deg);
+  opacity: 0.55;
+}
+
+.deck-panel {
+  position: absolute;
+  z-index: 3;
+  border: 1px solid var(--border);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  color: var(--foreground);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.18);
+  backdrop-filter: blur(14px);
+}
+
+.marquee {
+  overflow: hidden;
+  border-block: 1px solid rgb(255 255 255 / 0.08);
+  background: rgb(255 255 255 / 0.03);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  padding: 0.9rem 0;
+  animation: marquee 28s linear infinite;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.marquee-track span::before {
+  content: "✦";
+  margin-right: 2.5rem;
+  color: var(--primary);
+}
+
+html.light .marquee {
+  border-color: var(--border);
+  background: var(--card);
+}
+
+.bento {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .bento {
+    grid-template-columns: 1.4fr 1fr;
+  }
+}
+
+.step-rail {
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .step-rail::before {
+    content: "";
+    position: absolute;
+    top: 1.35rem;
+    left: 8%;
+    right: 8%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #7ea2ff, transparent);
+  }
 }
 
 .aurora {
@@ -313,9 +478,30 @@ summary:focus-visible {
   }
 }
 
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 @media (max-width: 639px) {
   .hero-plate {
     inset: 8px 4px -8px 4px;
+    transform: none;
+  }
+
+  .deck {
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px 4px 8px;
+  }
+
+  .deck-back,
+  .deck-mid {
+    inset: 8px;
     transform: none;
   }
 }
@@ -332,11 +518,19 @@ summary:focus-visible {
   .photo-zoom,
   .lift-card,
   .lift-card:hover,
-  .group:hover .photo-zoom {
+  .group:hover .photo-zoom,
+  .marquee-track,
+  .deck-back,
+  .deck-mid,
+  .floor-grid {
     animation: none;
     transition: none;
     transform: none;
     opacity: 1;
+  }
+
+  .pointer-glow {
+    display: none;
   }
 
   .tilt-glare {

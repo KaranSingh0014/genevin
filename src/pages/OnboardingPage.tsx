@@ -159,7 +159,7 @@ export function OnboardingPage() {
       </header>
       <main className="relative z-10 mx-auto max-w-3xl space-y-8 px-4 py-6">
         <div className="space-y-2">
-          <h1 className="text-3xl">What brings you to {brand.name}?</h1>
+          <h1 className="display-xl text-4xl sm:text-5xl">What brings you to {brand.name}?</h1>
           <p className="text-muted-foreground">
             {hosted
               ? "Choose a reason, then create an account or sign in. The account is stored in your Supabase project."
