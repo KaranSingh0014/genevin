@@ -189,8 +189,28 @@ The permission rules were checked on a local PostgreSQL database with three sepa
 
 Watch the free-tier meters rather than a fixed number from this file, because the limits change: Supabase database size, monthly active users, egress, and storage ([pricing](https://supabase.com/pricing)).
 
-## Deployment files (not deployed)
+## Vercel (not deployed yet)
 
-`wrangler.jsonc` points Cloudflare Workers static assets at `dist` and uses a single-page fallback so a refresh of a startup address can work after a real deploy. `public/_redirects` is the same idea for Cloudflare Pages. Nothing in this project has been deployed, and no paid service was turned on.
+`vercel.json` sends every address back to the Genevin app, so a refresh of a startup page can work after deploy. Nothing has been deployed.
 
-Do not deploy yet. A production build with blank settings shows setup instructions. A production build with the two public settings uses real accounts. The fictional demo is only for `npm.cmd run dev` with those settings blank.
+Deploy only after two accounts can publish, request an introduction, and message on your computer.
+
+On [https://vercel.com](https://vercel.com), use the free Hobby plan. Do not add a paid plan.
+
+1. Sign in with the GitHub account that owns this repository.
+2. Import the `genevin` repository.
+3. Set the branch to `cursor/genevin-motion-ui-f441`, unless that work has already been merged.
+4. Framework Preset: Vite. Build command: `npm run build`. Output folder: `dist`.
+5. Add these two Environment Variables before the first deploy. Use the same public values as `.env.local`. Do not add the service-role key.
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+6. Deploy.
+7. Copy the Vercel address, for example `https://genevin.vercel.app`.
+8. In Supabase, open Authentication, then URL Configuration. Set Site URL to that Vercel address. Add a redirect URL such as `https://genevin.vercel.app/**`. Keep the localhost addresses if you still test on your computer.
+9. Open the Vercel address, create an account, and repeat the two-account check.
+
+If you add the two settings after the first deploy, open the Vercel project, redeploy, and wait for the new build. Vite reads those settings only when the site is built.
+
+A production build with blank settings shows setup instructions. The fictional demo is only for `npm.cmd run dev` with those settings blank.
+
+`wrangler.jsonc` and `public/_redirects` are unused Cloudflare files. They are not the Vercel deploy.
