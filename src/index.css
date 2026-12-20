@@ -130,7 +130,6 @@ summary:focus-visible {
 
 .quote-stage {
   position: relative;
-  min-height: 22rem;
   perspective: 1100px;
 }
 
@@ -152,12 +151,10 @@ summary:focus-visible {
 
 .quote-card {
   display: flex;
-  min-height: 22rem;
   flex-direction: column;
   justify-content: center;
-  gap: 1.25rem;
   margin: 0;
-  padding: 2.25rem;
+  padding: 1.6rem 1.7rem;
   border: 1px solid var(--border);
   border-radius: 28px;
   background:
@@ -170,10 +167,10 @@ summary:focus-visible {
 .quote-line {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
   font-weight: 700;
   letter-spacing: -0.04em;
-  line-height: 1.05;
+  line-height: 1.12;
 }
 
 .quote-word {
@@ -231,9 +228,12 @@ summary:focus-visible {
 }
 
 @media (max-width: 639px) {
-  .quote-stage,
   .quote-card {
-    min-height: 16rem;
+    padding: 1.25rem 1.2rem;
+  }
+
+  .quote-line {
+    font-size: 1.7rem;
   }
 
   .quote-plate {
