@@ -162,13 +162,28 @@ export function LandingPage() {
             </article>
             </Reveal>
           ) : null}
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {feed.data?.items.slice(0, 3).map((startup) => (
-              <Reveal key={startup.id}>
-                <StartupCard startup={startup} />
-              </Reveal>
-            ))}
-          </div>
+          {feed.status === "ready" && (feed.data?.items.length ?? 0) === 0 ? (
+            <div className="rounded-[20px] border border-dashed border-border bg-card px-5 py-8">
+              <p className="text-lg">No startup is published yet.</p>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link to="/start" className={buttonVariants()}>
+                  Publish your idea
+                </Link>
+                <Link to="/discover" className={buttonVariants({ variant: "outline" })}>
+                  Open the feed
+                </Link>
+              </div>
+            </div>
+          ) : null}
+          {(feed.data?.items.length ?? 0) > 0 ? (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {feed.data?.items.slice(0, 3).map((startup) => (
+                <Reveal key={startup.id}>
+                  <StartupCard startup={startup} />
+                </Reveal>
+              ))}
+            </div>
+          ) : null}
         </section>
 
         <section className="bg-card py-12">
