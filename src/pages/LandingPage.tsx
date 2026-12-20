@@ -162,6 +162,7 @@ export function LandingPage() {
             </article>
             </Reveal>
           ) : null}
+          {feed.status === "loading" ? <div className="min-h-40" aria-hidden="true" /> : null}
           {feed.status === "ready" && (feed.data?.items.length ?? 0) === 0 ? (
             <Reveal>
               <div className="rounded-[20px] border border-dashed border-border bg-card px-5 py-8">
