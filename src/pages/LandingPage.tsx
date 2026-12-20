@@ -13,6 +13,8 @@ import { Reveal } from "../components/motion/Reveal.tsx"
 import { ScrollProgress } from "../components/motion/ScrollProgress.tsx"
 import { Tilt } from "../components/motion/Tilt.tsx"
 
+const heroQuote = "A conversation opens only after the founder accepts."
+
 const nav = [
   { to: "/discover", label: "Discover" },
   { to: "/opportunities", label: "Opportunities" },
@@ -106,12 +108,12 @@ export function LandingPage() {
             </div>
             <div className="quote-stage hero-float">
               <div className="quote-plate" aria-hidden="true" />
-              <Tilt className="quote-tilt">
+              <Tilt className="quote-tilt" strength={1.8}>
                 <figure className="quote-card">
                   <blockquote>
                     <p className="quote-line">
-                      {brand.tagline.split(" ").map((word, index, words) => (
-                        <span key={word}>
+                      {heroQuote.split(" ").map((word, index, words) => (
+                        <span key={`${word}-${index}`}>
                           <span className="quote-word" style={{ animationDelay: `${index * 90}ms` }}>
                             {word}
                           </span>
@@ -120,7 +122,6 @@ export function LandingPage() {
                       ))}
                     </p>
                   </blockquote>
-                  <figcaption className="quote-caption">{brand.alternate}</figcaption>
                 </figure>
               </Tilt>
             </div>
