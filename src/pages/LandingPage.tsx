@@ -163,17 +163,19 @@ export function LandingPage() {
             </Reveal>
           ) : null}
           {feed.status === "ready" && (feed.data?.items.length ?? 0) === 0 ? (
-            <div className="rounded-[20px] border border-dashed border-border bg-card px-5 py-8">
-              <p className="text-lg">No startup is published yet.</p>
-              <div className="mt-4 flex flex-wrap gap-3">
-                <Link to="/start" className={buttonVariants()}>
-                  Publish your idea
-                </Link>
-                <Link to="/discover" className={buttonVariants({ variant: "outline" })}>
-                  Open the feed
-                </Link>
+            <Reveal>
+              <div className="rounded-[20px] border border-dashed border-border bg-card px-5 py-8">
+                <p className="text-lg">No startup is published yet.</p>
+                <div className="mt-4 flex flex-wrap gap-3">
+                  <Link to="/start" className={buttonVariants()}>
+                    Publish your idea
+                  </Link>
+                  <Link to="/discover" className={buttonVariants({ variant: "outline" })}>
+                    Open the feed
+                  </Link>
+                </div>
               </div>
-            </div>
+            </Reveal>
           ) : null}
           {(feed.data?.items.length ?? 0) > 0 ? (
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -189,7 +191,7 @@ export function LandingPage() {
         <section className="bg-card py-12">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-4">
             {steps.map((step, index) => (
-              <Reveal key={step.title}>
+              <Reveal key={step.title} delay={index * 70}>
                 <article className="space-y-2 rounded-2xl border border-border bg-background p-4">
                   <p className="text-sm text-primary">0{index + 1}</p>
                   <h2 className="text-xl">{step.title}</h2>
