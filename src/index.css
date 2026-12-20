@@ -128,6 +128,89 @@ summary:focus-visible {
   animation: hero-float 7s ease-in-out infinite;
 }
 
+.quote-stage {
+  position: relative;
+  min-height: 22rem;
+  perspective: 1100px;
+}
+
+.quote-plate {
+  position: absolute;
+  inset: 22px 8px 4px 28px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 70%, white), color-mix(in srgb, var(--primary) 25%, transparent));
+  transform: rotateY(-16deg) rotateX(10deg);
+  opacity: 0.7;
+  animation: quote-plate 8s ease-in-out infinite;
+}
+
+.quote-tilt {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+}
+
+.quote-card {
+  display: flex;
+  min-height: 22rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 2.25rem;
+  border: 1px solid var(--border);
+  border-radius: 28px;
+  background:
+    radial-gradient(420px 180px at 100% 0%, color-mix(in srgb, var(--primary) 18%, transparent), transparent 60%),
+    var(--card);
+  box-shadow: 0 24px 50px color-mix(in srgb, var(--foreground) 12%, transparent);
+  transform: translateZ(28px);
+}
+
+.quote-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.quote-word {
+  display: inline-block;
+  margin-right: 0.28em;
+  animation: quote-rise 700ms ease both;
+}
+
+.quote-caption {
+  color: var(--primary);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  animation: quote-rise 700ms ease 420ms both;
+}
+
+@keyframes quote-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) rotateX(18deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes quote-plate {
+  0%,
+  100% {
+    transform: rotateY(-16deg) rotateX(10deg);
+  }
+  50% {
+    transform: rotateY(-10deg) rotateX(6deg) translateY(-8px);
+  }
+}
+
 .photo-zoom {
   transition: transform 500ms ease;
 }
@@ -143,6 +226,18 @@ summary:focus-visible {
   }
   to {
     opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .quote-stage,
+  .quote-card {
+    min-height: 16rem;
+  }
+
+  .quote-plate {
+    inset: 12px 6px 0 12px;
     transform: none;
   }
 }
@@ -163,7 +258,11 @@ summary:focus-visible {
   .page-enter,
   .hero-float,
   .photo-zoom,
-  .group:hover .photo-zoom {
+  .group:hover .photo-zoom,
+  .quote-plate,
+  .quote-word,
+  .quote-caption,
+  .quote-card {
     animation: none;
     transition: none;
     transform: none;

@@ -1,7 +1,7 @@
 import { ArrowRight } from "../components/icons.tsx"
 import { Link } from "react-router-dom"
 import { brand } from "../config/brand.ts"
-import { HERO_PHOTO, SPOTLIGHT_ID, catalogFor } from "../demo/catalog.ts"
+import { SPOTLIGHT_ID, catalogFor } from "../demo/catalog.ts"
 import { useStore } from "../data/store-context.tsx"
 import { usePageTitle } from "../hooks/usePageTitle.ts"
 import { useStoreQuery } from "../hooks/useStoreQuery.ts"
@@ -84,7 +84,7 @@ export function LandingPage() {
         </p>
       ) : null}
       <main>
-        <section className="relative overflow-hidden">
+        <section className="relative overflow-x-clip">
           <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
           <div className="pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-accent blur-3xl" />
           <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 lg:grid-cols-2 lg:py-16">
@@ -104,19 +104,26 @@ export function LandingPage() {
               </div>
               <p className="text-sm text-muted-foreground">{brand.tagline}</p>
             </div>
-            <Tilt className="hero-float">
-              <div className="relative">
-                <div className="absolute -inset-3 -z-10 rounded-[28px] bg-primary/10" />
-                <img
-                  src={HERO_PHOTO.src}
-                  alt={HERO_PHOTO.alt}
-                  width={1600}
-                  height={900}
-                  className="h-80 w-full rounded-[20px] object-cover shadow-lg sm:h-[28rem]"
-                />
-                <p className="absolute left-4 top-4 rounded-full bg-card/95 px-3 py-1 text-xs font-medium shadow-sm">Published pitches only</p>
-              </div>
-            </Tilt>
+            <div className="quote-stage hero-float">
+              <div className="quote-plate" aria-hidden="true" />
+              <Tilt className="quote-tilt">
+                <figure className="quote-card">
+                  <blockquote>
+                    <p className="quote-line">
+                      {brand.tagline.split(" ").map((word, index, words) => (
+                        <span key={word}>
+                          <span className="quote-word" style={{ animationDelay: `${index * 90}ms` }}>
+                            {word}
+                          </span>
+                          {index < words.length - 1 ? " " : null}
+                        </span>
+                      ))}
+                    </p>
+                  </blockquote>
+                  <figcaption className="quote-caption">{brand.alternate}</figcaption>
+                </figure>
+              </Tilt>
+            </div>
           </div>
         </section>
 
