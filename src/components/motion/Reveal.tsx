@@ -19,7 +19,7 @@ export function Reveal({ children, className, delay = 0 }: { children: ReactNode
           observer.disconnect()
         }
       },
-      { threshold: 0.2, rootMargin: "0px 0px -8% 0px" },
+      { threshold: 0.01 },
     )
     observer.observe(node)
     return () => observer.disconnect()
