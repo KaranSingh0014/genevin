@@ -9,6 +9,7 @@ import { CopyLinkButton } from "../CopyLinkButton.tsx"
 import { useSaved } from "../../hooks/useSaved.ts"
 import { Badge } from "../ui/badge.tsx"
 import { Button } from "../ui/button.tsx"
+import { Tilt } from "../motion/Tilt.tsx"
 
 const tabs = [
   ["overview", "Overview"],
@@ -41,11 +42,13 @@ export function StartupProfile({
   return (
     <article className="space-y-6">
       <div className="overflow-hidden rounded-[20px] border border-border bg-card">
-        {catalog ? (
-          <img src={catalog.photo} alt={catalog.photoAlt} className="h-40 w-full object-cover sm:h-72 lg:h-80" />
-        ) : (
-          <div className="flex h-48 items-center justify-center bg-accent font-display text-4xl text-primary">{startup.name.slice(0, 1)}</div>
-        )}
+        <Tilt>
+          {catalog ? (
+            <img src={catalog.photo} alt={catalog.photoAlt} className="h-40 w-full object-cover sm:h-72 lg:h-80" />
+          ) : (
+            <div className="flex h-48 items-center justify-center bg-accent font-display text-4xl text-primary">{startup.name.slice(0, 1)}</div>
+          )}
+        </Tilt>
         <div className="space-y-4 p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="space-y-2">

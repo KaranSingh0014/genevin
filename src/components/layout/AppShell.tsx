@@ -21,6 +21,7 @@ import { cn } from "../../lib/utils.ts"
 import { Logo } from "../brand/Logo.tsx"
 import { IdentityMenu } from "../DemoIdentityPicker.tsx"
 import { ThemeToggle } from "../ThemeToggle.tsx"
+import { ScrollProgress } from "../motion/ScrollProgress.tsx"
 
 const explore = [
   { to: "/discover", label: "Discover", icon: Compass, end: true },
@@ -85,6 +86,7 @@ export function AppShell() {
 
   return (
     <div className="min-h-screen bg-background md:grid md:grid-cols-[240px_minmax(0,1fr)]">
+      <ScrollProgress />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-[14px] focus:bg-card focus:px-3 focus:py-2"
@@ -152,7 +154,7 @@ export function AppShell() {
             {brand.demoBanner}
           </p>
         ) : null}
-        <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">
+        <main id="main" className="page-enter mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">
           <Outlet />
         </main>
         <footer className="px-4 pb-6 text-sm text-muted-foreground md:px-8">{brand.noMoney}</footer>

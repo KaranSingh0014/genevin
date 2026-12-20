@@ -102,3 +102,71 @@ summary:focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
 }
+
+.tilt-stage {
+  transform-style: preserve-3d;
+  transition: transform 180ms ease;
+  will-change: transform;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 500ms ease, transform 500ms ease;
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+.page-enter {
+  animation: page-enter 420ms ease both;
+}
+
+.hero-float {
+  animation: hero-float 7s ease-in-out infinite;
+}
+
+.photo-zoom {
+  transition: transform 500ms ease;
+}
+
+.group:hover .photo-zoom {
+  transform: scale(1.04);
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tilt-stage,
+  .reveal,
+  .page-enter,
+  .hero-float,
+  .photo-zoom,
+  .group:hover .photo-zoom {
+    animation: none;
+    transition: none;
+    transform: none;
+    opacity: 1;
+  }
+}

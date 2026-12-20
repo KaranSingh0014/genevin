@@ -28,4 +28,6 @@ Page titles are about 30–36px. Card titles are about 18px. Body text is 16px. 
 
 ## States
 
+Motion is part of the interface: startup cards tilt slightly under a mouse, the home photo floats, sections rise in as they enter the screen, and a thin bar shows scroll progress. If the computer asks for reduced motion, those effects stay off.
+
 Loading is a skeleton, not a blank page. Empty lists say what to do next. Errors stay next to the form the person was filling. Buttons that do not have a real action are not shown. File upload is described as unavailable in this demo instead of a control that pretends to upload.

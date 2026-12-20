@@ -7,6 +7,7 @@ import type { PublicStartupCard } from "../../data/types.ts"
 import { useSaved } from "../../hooks/useSaved.ts"
 import { cn } from "../../lib/utils.ts"
 import { Badge } from "../ui/badge.tsx"
+import { Tilt } from "../motion/Tilt.tsx"
 
 export function StartupCard({ startup, blind = false, layout = "grid" }: { startup: PublicStartupCard; blind?: boolean; layout?: "grid" | "list" }) {
   const saved = useSaved()
@@ -14,7 +15,7 @@ export function StartupCard({ startup, blind = false, layout = "grid" }: { start
   const marked = saved.has(startup.id)
   const title = blind ? "Untitled pitch" : startup.name
 
-  return (
+  const card = (
     <article
       className={cn(
         "group relative flex overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md",
@@ -31,7 +32,7 @@ export function StartupCard({ startup, blind = false, layout = "grid" }: { start
             alt={catalog.photoAlt}
             loading="lazy"
             decoding="async"
-            className={cn("w-full object-cover", layout === "list" ? "h-44 sm:h-full" : "h-44")}
+            className={cn("photo-zoom w-full object-cover", layout === "list" ? "h-44 sm:h-full" : "h-44")}
           />
         ) : (
           <div className="flex h-44 items-center justify-center font-display text-3xl text-primary">{startup.name.slice(0, 1)}</div>
@@ -79,4 +80,7 @@ export function StartupCard({ startup, blind = false, layout = "grid" }: { start
       </Link>
     </article>
   )
+
+  if (layout === "list") return card
+  return <Tilt>{card}</Tilt>
 }
