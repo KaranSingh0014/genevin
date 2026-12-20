@@ -25,8 +25,10 @@ import { ScrollProgress } from "../motion/ScrollProgress.tsx"
 
 const explore = [
   { to: "/discover", label: "Discover", icon: Compass, end: true },
-  { to: "/discover?view=list", label: "Startup feed", icon: LayoutGrid, end: false },
+  { to: "/feed", label: "Startup feed", icon: LayoutGrid, end: false },
   { to: "/investors", label: "Investors", icon: Sparkles, end: false },
+  { to: "/talent", label: "Talent", icon: IdCard, end: false },
+  { to: "/partners", label: "Partners", icon: Rocket, end: false },
   { to: "/opportunities", label: "Opportunities", icon: Rocket, end: false },
   { to: "/saved", label: "Saved startups", icon: Bookmark, end: false },
 ]
@@ -35,12 +37,14 @@ const workspace = [
   { to: "/my/startups", label: "My startups", icon: Rocket, end: false },
   { to: "/passport", label: "Startup passport", icon: IdCard, end: false },
   { to: "/progress", label: "Proof of progress", icon: GitBranch, end: false },
+  { to: "/assistant", label: "Pitch guide", icon: Sparkles, end: false },
+  { to: "/sessions", label: "Pitch sessions", icon: HelpCircle, end: false },
   { to: "/inbox", label: "Messages", icon: Inbox, end: false },
 ]
 
 function SideLink({ to, label, icon: Icon, end }: { to: string; label: string; icon: typeof Compass; end: boolean }) {
   const location = useLocation()
-  const feed = location.pathname === "/discover" && location.search.includes("view=list")
+  const feed = location.pathname === "/feed" || (location.pathname === "/discover" && location.search.includes("view=list"))
   return (
     <NavLink
       to={to}
@@ -73,7 +77,7 @@ export function AppShell() {
   const { store } = useStore()
   const navigate = useNavigate()
   const location = useLocation()
-  const feed = location.pathname === "/discover" && location.search.includes("view=list")
+  const feed = location.pathname === "/feed" || (location.pathname === "/discover" && location.search.includes("view=list"))
   const inbox = useStoreQuery(`shell-inbox:${actor?.id ?? "none"}`, (store) => store.listInbox())
   const waiting = inbox.data?.filter((item) => item.canDecide).length ?? 0
 
@@ -162,7 +166,7 @@ export function AppShell() {
       <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-card md:hidden">
         {[
           { to: "/discover", label: "Home", icon: Compass, active: location.pathname === "/discover" && !feed },
-          { to: "/discover?view=list", label: "Explore", icon: LayoutGrid, active: feed },
+          { to: "/feed", label: "Explore", icon: LayoutGrid, active: feed },
           { to: actor ? "/my/startups/new" : "/start", label: "Publish", icon: Plus, active: location.pathname.startsWith("/my/startups/new") || location.pathname === "/start" },
           { to: "/inbox", label: "Messages", icon: Inbox, active: location.pathname.startsWith("/inbox") },
           { to: "/profile", label: "Profile", icon: Settings, active: location.pathname === "/profile" },

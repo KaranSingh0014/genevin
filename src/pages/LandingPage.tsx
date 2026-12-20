@@ -140,7 +140,7 @@ export function LandingPage() {
               <p className="text-xs tracking-[0.18em] text-primary uppercase">Live feed</p>
               <h2 className="text-3xl sm:text-4xl">Featured startups</h2>
             </div>
-            <Link to="/discover" className="inline-flex items-center gap-1 text-sm text-primary">
+            <Link to="/feed" className="inline-flex items-center gap-1 text-sm text-primary">
               See the feed <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

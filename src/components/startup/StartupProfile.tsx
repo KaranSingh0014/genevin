@@ -7,6 +7,7 @@ import { formatDate } from "../../lib/format.ts"
 import { cn } from "../../lib/utils.ts"
 import { CopyLinkButton } from "../CopyLinkButton.tsx"
 import { useSaved } from "../../hooks/useSaved.ts"
+import { useFollow } from "../../hooks/useFollow.ts"
 import { Badge } from "../ui/badge.tsx"
 import { Button } from "../ui/button.tsx"
 import { Tilt } from "../motion/Tilt.tsx"
@@ -36,8 +37,10 @@ export function StartupProfile({
 }) {
   const catalog = catalogFor(startup.id)
   const saved = useSaved()
+  const follow = useFollow()
   const active = tabs.some((item) => item[0] === tab) ? tab : "overview"
   const marked = saved.has(startup.id)
+  const following = follow.followsStartup(startup.id)
 
   return (
     <article className="space-y-6">
@@ -67,9 +70,26 @@ export function StartupProfile({
             </div>
             <Badge>{brand.selfReported}</Badge>
           </div>
+          <dl className="grid gap-3 sm:grid-cols-3">
+            <div className="rounded-2xl border border-border bg-background p-3">
+              <dt className="text-xs text-muted-foreground">Stage</dt>
+              <dd className="font-medium">{startup.stage}</dd>
+            </div>
+            <div className="rounded-2xl border border-border bg-background p-3">
+              <dt className="text-xs text-muted-foreground">Looking for</dt>
+              <dd className="font-medium">{startup.needs[0] ?? "A next conversation"}</dd>
+            </div>
+            <div className="rounded-2xl border border-border bg-background p-3">
+              <dt className="text-xs text-muted-foreground">Progress notes</dt>
+              <dd className="font-medium">{startup.updates.length}</dd>
+            </div>
+          </dl>
           <div className="flex flex-wrap gap-2">
             <Button size="sm" variant={marked ? "default" : "outline"} aria-pressed={marked} onClick={() => saved.toggle(startup.id)}>
               {marked ? "Saved" : "Save"}
+            </Button>
+            <Button size="sm" variant={following ? "default" : "outline"} aria-pressed={following} onClick={() => follow.toggleStartup(startup.id)}>
+              {following ? "Following" : "Follow"}
             </Button>
             <Button
               size="sm"
