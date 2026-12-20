@@ -128,7 +128,7 @@ export function LandingPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-6xl space-y-4 px-4 pb-12">
+        <section className="mx-auto max-w-6xl space-y-4 px-4 pb-24">
           <div className="flex items-end justify-between gap-3">
             <h2 className="text-2xl">Featured startups</h2>
             <Link to="/discover" className="inline-flex items-center gap-1 text-sm text-primary">
