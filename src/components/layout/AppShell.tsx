@@ -85,7 +85,7 @@ export function AppShell() {
   }
 
   return (
-    <div className="min-h-screen bg-background md:grid md:grid-cols-[240px_minmax(0,1fr)]">
+    <div className="scene min-h-screen md:grid md:grid-cols-[240px_minmax(0,1fr)]">
       <ScrollProgress />
       <a
         href="#main"
@@ -93,7 +93,7 @@ export function AppShell() {
       >
         Skip to content
       </a>
-      <aside className="hidden border-r border-border bg-card md:flex md:min-h-screen md:flex-col md:justify-between md:px-3 md:py-5">
+      <aside className="glass hidden border-r border-border md:flex md:min-h-screen md:flex-col md:justify-between md:px-3 md:py-5">
         <div className="space-y-6">
           <Link to="/discover" className="px-2">
             <Logo />
@@ -118,7 +118,7 @@ export function AppShell() {
         </div>
       </aside>
       <div className="flex min-w-0 flex-col pb-24 md:pb-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-card/95 px-4 backdrop-blur md:h-20 md:px-8">
+        <header className="glass sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border px-4 md:h-20 md:px-8">
           <Link to="/discover" className="md:hidden">
             <Logo word={false} />
           </Link>
@@ -134,7 +134,7 @@ export function AppShell() {
           </form>
           <Link
             to={actor ? "/my/startups/new" : "/start"}
-            className="inline-flex h-11 items-center gap-1 rounded-[14px] bg-primary px-3 text-sm font-medium text-primary-foreground"
+            className="btn-glow inline-flex h-11 items-center gap-1 rounded-[14px] bg-primary px-3 text-sm font-medium text-primary-foreground"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Publish startup</span>

@@ -103,16 +103,105 @@ summary:focus-visible {
   outline-offset: 2px;
 }
 
+.scene {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(1200px 500px at 10% -10%, color-mix(in srgb, var(--primary) 16%, transparent), transparent 60%),
+    radial-gradient(900px 420px at 100% 0%, color-mix(in srgb, var(--accent) 80%, transparent), transparent 55%),
+    var(--background);
+}
+
+.aurora {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(40px);
+  opacity: 0.7;
+}
+
+.aurora-a {
+  width: 18rem;
+  height: 18rem;
+  left: -4rem;
+  top: 4rem;
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+  animation: drift-a 14s ease-in-out infinite;
+}
+
+.aurora-b {
+  width: 16rem;
+  height: 16rem;
+  right: -3rem;
+  top: 8rem;
+  background: color-mix(in srgb, #7dd3fc 40%, transparent);
+  animation: drift-b 18s ease-in-out infinite;
+}
+
+.aurora-c {
+  width: 14rem;
+  height: 14rem;
+  left: 40%;
+  bottom: -4rem;
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  animation: drift-a 16s ease-in-out infinite reverse;
+}
+
+.aurora-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--foreground) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--foreground) 7%, transparent) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 78%);
+  opacity: 0.45;
+}
+
+.glass {
+  background: color-mix(in srgb, var(--card) 78%, transparent);
+  backdrop-filter: blur(16px);
+}
+
+.lift-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.lift-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 45%, var(--border));
+  box-shadow: 0 18px 40px color-mix(in srgb, var(--primary) 14%, transparent);
+}
+
 .tilt-stage {
+  position: relative;
   transform-style: preserve-3d;
   transition: transform 180ms ease;
   will-change: transform;
 }
 
+.tilt-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: var(--glare-o, 0);
+  background: radial-gradient(circle at var(--glare-x, 50%) var(--glare-y, 40%), rgb(255 255 255 / 0.38), transparent 42%);
+  mix-blend-mode: screen;
+  transition: opacity 180ms ease;
+}
+
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 500ms ease, transform 500ms ease;
+  transform: translateY(22px) scale(0.98);
+  transition: opacity 560ms ease, transform 560ms ease;
 }
 
 .reveal-in {
@@ -121,11 +210,39 @@ summary:focus-visible {
 }
 
 .page-enter {
-  animation: page-enter 420ms ease both;
+  animation: page-enter 480ms ease both;
 }
 
 .hero-float {
   animation: hero-float 7s ease-in-out infinite;
+}
+
+.hero-stage {
+  position: relative;
+  perspective: 1100px;
+}
+
+.hero-plate {
+  position: absolute;
+  inset: 18px -10px -16px 18px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--primary) 55%, white), color-mix(in srgb, var(--primary) 20%, transparent));
+  transform: rotateY(-12deg) rotateX(8deg);
+  opacity: 0.55;
+}
+
+.orbit-chip {
+  position: absolute;
+  z-index: 2;
+  border: 1px solid color-mix(in srgb, var(--border) 70%, white);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--foreground) 8%, transparent);
+  backdrop-filter: blur(10px);
+  animation: chip-float 5.5s ease-in-out infinite;
+}
+
+.orbit-chip-delay {
+  animation-delay: 1.2s;
 }
 
 .photo-zoom {
@@ -136,10 +253,19 @@ summary:focus-visible {
   transform: scale(1.04);
 }
 
+.btn-glow {
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+
+.progress-glow {
+  background: linear-gradient(90deg, var(--primary), #7dd3fc);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--primary) 70%, transparent);
+}
+
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px);
   }
   to {
     opacity: 1;
@@ -153,20 +279,67 @@ summary:focus-visible {
     transform: translateY(0);
   }
   50% {
-    transform: translateY(-8px);
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes drift-a {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0);
+  }
+}
+
+@keyframes drift-b {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-24px, 22px, 0);
+  }
+}
+
+@keyframes chip-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-plate {
+    inset: 8px 4px -8px 4px;
+    transform: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .tilt-stage,
+  .tilt-glare,
   .reveal,
   .page-enter,
   .hero-float,
+  .hero-plate,
+  .orbit-chip,
+  .aurora-orb,
   .photo-zoom,
+  .lift-card,
+  .lift-card:hover,
   .group:hover .photo-zoom {
     animation: none;
     transition: none;
     transform: none;
     opacity: 1;
+  }
+
+  .tilt-glare {
+    opacity: 0;
   }
 }

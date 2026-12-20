@@ -5,6 +5,7 @@ import { errorMessage } from "../data/errors.ts"
 import { useActor, useStore } from "../data/store-context.tsx"
 import { usePageTitle } from "../hooks/usePageTitle.ts"
 import { Logo } from "../components/brand/Logo.tsx"
+import { Aurora } from "../components/motion/Aurora.tsx"
 import { DemoIdentityPicker } from "../components/DemoIdentityPicker.tsx"
 import { Button } from "../components/ui/button.tsx"
 import { Input, Label } from "../components/ui/controls.tsx"
@@ -146,8 +147,9 @@ export function OnboardingPage() {
   const hosted = store.backend === "hosted"
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="mx-auto flex max-w-3xl items-center justify-between px-4 py-5">
+    <div className="scene relative min-h-screen overflow-hidden">
+      <Aurora />
+      <header className="relative z-10 mx-auto flex max-w-3xl items-center justify-between px-4 py-5">
         <Link to="/">
           <Logo />
         </Link>
@@ -155,7 +157,7 @@ export function OnboardingPage() {
           Skip to the feed
         </Link>
       </header>
-      <main className="mx-auto max-w-3xl space-y-8 px-4 py-6">
+      <main className="relative z-10 mx-auto max-w-3xl space-y-8 px-4 py-6">
         <div className="space-y-2">
           <h1 className="text-3xl">What brings you to {brand.name}?</h1>
           <p className="text-muted-foreground">
@@ -171,7 +173,7 @@ export function OnboardingPage() {
                 type="button"
                 aria-pressed={reason === item.id}
                 className={cn(
-                  "w-full rounded-2xl border border-border bg-card px-4 py-3 text-left text-sm",
+                  "lift-card w-full rounded-2xl border border-border bg-card px-4 py-3 text-left text-sm",
                   reason === item.id && "border-primary bg-accent",
                 )}
                 onClick={() => {

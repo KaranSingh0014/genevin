@@ -42,7 +42,7 @@ export function StartupProfile({
   return (
     <article className="space-y-6">
       <div className="overflow-hidden rounded-[20px] border border-border bg-card">
-        <Tilt>
+        <Tilt className="overflow-hidden">
           {catalog ? (
             <img src={catalog.photo} alt={catalog.photoAlt} className="h-40 w-full object-cover sm:h-72 lg:h-80" />
           ) : (

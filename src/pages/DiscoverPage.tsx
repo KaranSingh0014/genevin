@@ -74,7 +74,7 @@ export function DiscoverPage() {
         <Input id="q" value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Search by name, city, or problem" />
         <Button type="submit">Search</Button>
       </form>
-      <details className="rounded-2xl border border-border bg-card p-4 md:open" open>
+      <details className="glass rounded-2xl border border-border p-4 md:open" open>
         <summary className="cursor-pointer text-sm font-medium md:hidden">Filters</summary>
         <div className="mt-3 grid gap-3 md:mt-0 md:grid-cols-4">
           <Field label="Industry" name="sector" value={query.sector} options={SECTORS} onChange={setFilter} />

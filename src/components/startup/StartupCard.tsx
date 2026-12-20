@@ -18,7 +18,7 @@ export function StartupCard({ startup, blind = false, layout = "grid" }: { start
   const card = (
     <article
       className={cn(
-        "group relative flex overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md",
+        "lift-card group relative flex overflow-hidden rounded-2xl border border-border bg-card shadow-sm",
         layout === "list" ? "flex-col sm:flex-row" : "flex-col",
       )}
     >
@@ -82,5 +82,5 @@ export function StartupCard({ startup, blind = false, layout = "grid" }: { start
   )
 
   if (layout === "list") return card
-  return <Tilt>{card}</Tilt>
+  return <Tilt className="overflow-hidden rounded-2xl">{card}</Tilt>
 }

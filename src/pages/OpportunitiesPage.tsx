@@ -13,7 +13,7 @@ import type { PublicOpportunity } from "../data/types.ts"
 
 function OpportunityCard({ opportunity }: { opportunity: PublicOpportunity }) {
   return (
-    <article className="space-y-2 rounded-xl border border-border bg-card p-5">
+    <article className="lift-card space-y-2 rounded-xl border border-border bg-card p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h2 className="text-2xl">
           <Link className="underline decoration-border underline-offset-4" to={`/opportunities/${opportunity.id}`}>

@@ -9,6 +9,7 @@ import { Logo } from "../components/brand/Logo.tsx"
 import { StartupCard } from "../components/startup/StartupCard.tsx"
 import { buttonVariants } from "../components/ui/button.tsx"
 import { ThemeToggle } from "../components/ThemeToggle.tsx"
+import { Aurora } from "../components/motion/Aurora.tsx"
 import { Reveal } from "../components/motion/Reveal.tsx"
 import { ScrollProgress } from "../components/motion/ScrollProgress.tsx"
 import { Tilt } from "../components/motion/Tilt.tsx"
@@ -53,9 +54,9 @@ export function LandingPage() {
   ]
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="scene min-h-screen">
       <ScrollProgress />
-      <header className="border-b border-border bg-card/90 backdrop-blur">
+      <header className="glass sticky top-0 z-30 border-b border-border">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4">
           <Link to="/" aria-label={brand.name}>
             <Logo />
@@ -85,9 +86,8 @@ export function LandingPage() {
       ) : null}
       <main>
         <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-          <div className="pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-accent blur-3xl" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 lg:grid-cols-2 lg:py-16">
+          <Aurora />
+          <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 lg:grid-cols-2 lg:py-16">
             <div className="page-enter space-y-5">
               <p className="text-sm font-medium text-primary">{brand.alternate}</p>
               <h1 className="text-4xl text-balance sm:text-5xl">Great ideas deserve a chance to grow.</h1>
@@ -95,7 +95,7 @@ export function LandingPage() {
                 Discover emerging startups, prove your progress, find collaborators and connect with people who can help your business grow.
               </p>
               <div className="flex flex-wrap gap-3">
-                <Link to="/discover" className={buttonVariants()}>
+                <Link to="/discover" className={`${buttonVariants()} btn-glow`}>
                   Explore startups
                 </Link>
                 <Link to="/start" className={buttonVariants({ variant: "outline" })}>
@@ -104,19 +104,23 @@ export function LandingPage() {
               </div>
               <p className="text-sm text-muted-foreground">{brand.tagline}</p>
             </div>
-            <Tilt className="hero-float">
-              <div className="relative">
-                <div className="absolute -inset-3 -z-10 rounded-[28px] bg-primary/10" />
-                <img
-                  src={HERO_PHOTO.src}
-                  alt={HERO_PHOTO.alt}
-                  width={1600}
-                  height={900}
-                  className="h-80 w-full rounded-[20px] object-cover shadow-lg sm:h-[28rem]"
-                />
-                <p className="absolute left-4 top-4 rounded-full bg-card/95 px-3 py-1 text-xs font-medium shadow-sm">Published pitches only</p>
-              </div>
-            </Tilt>
+            <div className="hero-stage hero-float">
+              <div className="hero-plate" aria-hidden="true" />
+              <Tilt className="overflow-hidden rounded-[24px]">
+                <div className="relative">
+                  <img
+                    src={HERO_PHOTO.src}
+                    alt={HERO_PHOTO.alt}
+                    width={1600}
+                    height={900}
+                    className="h-80 w-full rounded-[24px] object-cover shadow-lg sm:h-[28rem]"
+                  />
+                  <p className="absolute left-4 top-4 rounded-full bg-card/95 px-3 py-1 text-xs font-medium shadow-sm">Published pitches only</p>
+                  <p className="orbit-chip absolute bottom-5 left-4 hidden rounded-full px-3 py-1 text-xs font-medium sm:block">Drafts stay private</p>
+                  <p className="orbit-chip orbit-chip-delay absolute bottom-5 right-4 hidden rounded-full px-3 py-1 text-xs font-medium sm:block">Talk after accept</p>
+                </div>
+              </Tilt>
+            </div>
           </div>
         </section>
 
@@ -129,7 +133,7 @@ export function LandingPage() {
           </div>
           {featured ? (
             <Reveal>
-            <article className="grid overflow-hidden rounded-[20px] border border-border bg-card shadow-sm lg:grid-cols-[1.4fr_1fr]">
+            <article className="lift-card grid overflow-hidden rounded-[20px] border border-border bg-card shadow-sm lg:grid-cols-[1.4fr_1fr]">
               {spotlight ? (
                 <img src={spotlight.photo} alt={spotlight.photoAlt} className="h-64 w-full object-cover lg:h-full" />
               ) : (
@@ -167,7 +171,7 @@ export function LandingPage() {
           <div className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-4">
             {steps.map((step, index) => (
               <Reveal key={step.title}>
-                <article className="space-y-2 rounded-2xl border border-border bg-background p-4">
+                <article className="lift-card space-y-2 rounded-2xl border border-border bg-card/80 p-4">
                   <p className="text-sm text-primary">0{index + 1}</p>
                   <h2 className="text-xl">{step.title}</h2>
                   <p className="text-sm text-muted-foreground">{step.body}</p>
@@ -179,7 +183,7 @@ export function LandingPage() {
 
         <section className="mx-auto grid max-w-6xl gap-6 px-4 py-12 lg:grid-cols-2">
           <Reveal>
-          <article className="space-y-3 rounded-[20px] border border-border bg-card p-6">
+          <article className="lift-card space-y-3 rounded-[20px] border border-border bg-card p-6">
             <h2 className="text-2xl">Proof of progress</h2>
             <p className="text-muted-foreground">A timeline of what the founder says happened. A sample review label is never treated as proof that a customer paid or a pilot succeeded.</p>
             <Link to="/progress" className="text-sm text-primary">
@@ -188,7 +192,7 @@ export function LandingPage() {
           </article>
           </Reveal>
           <Reveal>
-          <article className="space-y-3 rounded-[20px] border border-border bg-card p-6">
+          <article className="lift-card space-y-3 rounded-[20px] border border-border bg-card p-6">
             <h2 className="text-2xl">Startup passport</h2>
             <p className="text-muted-foreground">A shareable page with the problem, the solution, the stage, and what the startup needs now. Contact emails stay off the public page.</p>
             <Link to="/passport" className="text-sm text-primary">
@@ -201,7 +205,7 @@ export function LandingPage() {
         <section className="mx-auto max-w-6xl space-y-3 px-4 pb-12">
           <h2 className="text-2xl">Questions</h2>
           {questions.map((item) => (
-            <details key={item.q} className="rounded-2xl border border-border bg-card px-4 py-3">
+            <details key={item.q} className="lift-card rounded-2xl border border-border bg-card px-4 py-3">
               <summary className="cursor-pointer font-medium">{item.q}</summary>
               <p className="pt-2 text-sm text-muted-foreground">{item.a}</p>
             </details>
