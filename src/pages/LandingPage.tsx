@@ -89,7 +89,7 @@ export function LandingPage() {
         <section className="relative overflow-x-clip">
           <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
           <div className="pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-accent blur-3xl" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 py-12 lg:grid-cols-2 lg:py-16">
+          <div className="relative mx-auto grid max-w-6xl items-start gap-8 px-4 py-10 lg:grid-cols-2 lg:gap-12 lg:py-12">
             <div className="page-enter space-y-5">
               <p className="text-sm font-medium text-primary">{brand.alternate}</p>
               <h1 className="text-4xl text-balance sm:text-5xl">Great ideas deserve a chance to grow.</h1>
@@ -106,7 +106,7 @@ export function LandingPage() {
               </div>
               <p className="text-sm text-muted-foreground">{brand.tagline}</p>
             </div>
-            <div className="quote-stage hero-float">
+            <div className="quote-stage hero-float lg:pt-6">
               <div className="quote-plate" aria-hidden="true" />
               <Tilt className="quote-tilt" strength={1.8}>
                 <figure className="quote-card">
@@ -165,9 +165,9 @@ export function LandingPage() {
           {feed.status === "loading" ? <div className="min-h-40" aria-hidden="true" /> : null}
           {feed.status === "ready" && (feed.data?.items.length ?? 0) === 0 ? (
             <Reveal>
-              <div className="rounded-[20px] border border-dashed border-border bg-card px-5 py-8">
+              <div className="flex flex-col gap-4 rounded-[20px] border border-border bg-card px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
                 <p className="text-lg">No startup is published yet.</p>
-                <div className="mt-4 flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-3">
                   <Link to="/start" className={buttonVariants()}>
                     Publish your idea
                   </Link>
@@ -192,11 +192,11 @@ export function LandingPage() {
         <section className="bg-card py-12">
           <div className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-4">
             {steps.map((step, index) => (
-              <Reveal key={step.title} delay={index * 70}>
-                <article className="space-y-2 rounded-2xl border border-border bg-background p-4">
-                  <p className="text-sm text-primary">0{index + 1}</p>
+              <Reveal key={step.title} delay={index * 70} className="h-full">
+                <article className="flex h-full flex-col gap-3 rounded-2xl border border-border bg-background p-5 shadow-sm">
+                  <p className="font-display text-2xl text-primary">0{index + 1}</p>
                   <h2 className="text-xl">{step.title}</h2>
-                  <p className="text-sm text-muted-foreground">{step.body}</p>
+                  <p className="text-sm leading-6 text-muted-foreground">{step.body}</p>
                 </article>
               </Reveal>
             ))}
