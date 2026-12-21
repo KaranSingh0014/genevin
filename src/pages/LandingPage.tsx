@@ -106,24 +106,31 @@ export function LandingPage() {
               </div>
               <p className="text-sm text-muted-foreground">{brand.tagline}</p>
             </div>
-            <div className="quote-stage hero-float lg:pt-6">
-              <div className="quote-plate" aria-hidden="true" />
-              <Tilt className="quote-tilt" strength={1.8}>
-                <figure className="quote-card">
-                  <blockquote>
-                    <p className="quote-line">
-                      {heroQuote.split(" ").map((word, index, words) => (
-                        <span key={`${word}-${index}`}>
-                          <span className="quote-word" style={{ animationDelay: `${index * 90}ms` }}>
-                            {word}
+            <div className="space-y-4 lg:pt-6">
+              <div className="quote-stage hero-float">
+                <div className="quote-plate" aria-hidden="true" />
+                <Tilt className="quote-tilt" strength={1.8}>
+                  <figure className="quote-card">
+                    <blockquote>
+                      <p className="quote-line">
+                        {heroQuote.split(" ").map((word, index, words) => (
+                          <span key={`${word}-${index}`}>
+                            <span className="quote-word" style={{ animationDelay: `${index * 90}ms` }}>
+                              {word}
+                            </span>
+                            {index < words.length - 1 ? " " : null}
                           </span>
-                          {index < words.length - 1 ? " " : null}
-                        </span>
-                      ))}
-                    </p>
-                  </blockquote>
-                </figure>
-              </Tilt>
+                        ))}
+                      </p>
+                    </blockquote>
+                  </figure>
+                </Tilt>
+              </div>
+              <ul className="grid gap-2 sm:grid-cols-3">
+                <li className="rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">Drafts stay hidden.</li>
+                <li className="rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">A third person cannot read the thread.</li>
+                <li className="rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">Genevin takes no payment.</li>
+              </ul>
             </div>
           </div>
         </section>
@@ -166,7 +173,10 @@ export function LandingPage() {
           {feed.status === "ready" && (feed.data?.items.length ?? 0) === 0 ? (
             <Reveal>
               <div className="flex flex-col gap-4 rounded-[20px] border border-border bg-card px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
-                <p className="text-lg">No startup is published yet.</p>
+                <div>
+                  <p className="text-lg">No startup is published yet.</p>
+                  <p className="mt-1 text-sm text-muted-foreground">Published pitches will show here.</p>
+                </div>
                 <div className="flex flex-wrap gap-3">
                   <Link to="/start" className={buttonVariants()}>
                     Publish your idea
@@ -190,16 +200,19 @@ export function LandingPage() {
         </section>
 
         <section className="bg-card py-12">
-          <div className="mx-auto grid max-w-6xl gap-6 px-4 md:grid-cols-4">
+          <div className="mx-auto max-w-6xl space-y-6 px-4">
+            <h2 className="text-2xl">From a pitch to a conversation</h2>
+            <div className="grid gap-6 md:grid-cols-4">
             {steps.map((step, index) => (
               <Reveal key={step.title} delay={index * 70} className="h-full">
                 <article className="flex h-full flex-col gap-3 rounded-2xl border border-border bg-background p-5 shadow-sm">
                   <p className="font-display text-2xl text-primary">0{index + 1}</p>
-                  <h2 className="text-xl">{step.title}</h2>
+                  <h3 className="text-xl">{step.title}</h3>
                   <p className="text-sm leading-6 text-muted-foreground">{step.body}</p>
                 </article>
               </Reveal>
             ))}
+            </div>
           </div>
         </section>
 
