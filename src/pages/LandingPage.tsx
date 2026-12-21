@@ -126,10 +126,10 @@ export function LandingPage() {
                   </figure>
                 </Tilt>
               </div>
-              <ul className="grid gap-2 sm:grid-cols-3">
-                <li className="flex items-center rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">Drafts stay hidden.</li>
-                <li className="flex items-center rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">The thread stays private.</li>
-                <li className="flex items-center rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">Genevin takes no payment.</li>
+              <ul className="grid gap-2">
+                <li className="rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground">Drafts stay hidden.</li>
+                <li className="rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground">The thread stays private.</li>
+                <li className="rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground">Genevin takes no payment.</li>
               </ul>
             </div>
           </div>
