@@ -1,19 +1,20 @@
 import { brand } from "../../config/brand.ts"
 import { cn } from "../../lib/utils.ts"
 
-/** Original geometric mark: a G formed by a stroke and a connecting node. */
+/** Geometric G with a node in the opening, for the moment a conversation can start. */
 export function LogoMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" aria-hidden="true" className={cn("h-8 w-8", className)}>
-      <rect width="32" height="32" rx="8" className="fill-primary" />
+      <rect width="32" height="32" rx="9" className="fill-primary" />
       <path
-        d="M21.5 11.2a6.4 6.4 0 1 0 1.5 6.6H16"
+        d="M20.6 11.2a6.6 6.6 0 1 0 0.2 9.8"
         fill="none"
-        stroke="white"
-        strokeWidth="2.2"
+        className="stroke-primary-foreground"
+        strokeWidth="2.8"
         strokeLinecap="round"
       />
-      <circle cx="22.6" cy="17.8" r="1.5" fill="white" />
+      <path d="M15.4 16.1h5.2" fill="none" className="stroke-primary-foreground" strokeWidth="2.8" strokeLinecap="round" />
+      <circle cx="23.6" cy="16.1" r="1.7" className="fill-primary-foreground" />
     </svg>
   )
 }

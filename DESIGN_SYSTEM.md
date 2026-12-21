@@ -20,7 +20,7 @@ Success and warning are tokens only. The prototype does not invent scores or bad
 
 ## Mark
 
-`src/components/brand/Logo.tsx` and `public/favicon.svg` share one geometric G: a rounded square, an open stroke, and a node. It is one colour plus white, so it works in monochrome and at favicon size.
+`src/components/brand/Logo.tsx` and `public/favicon.svg` share one geometric G: a rounded square, an open stroke, and a node in the opening. The in-app mark uses the primary colour and its foreground, so it stays readable in light and dark mode. The favicon is the same mark in blue and white.
 
 ## Type and space
 
