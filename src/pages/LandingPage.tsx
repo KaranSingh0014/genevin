@@ -127,9 +127,9 @@ export function LandingPage() {
                 </Tilt>
               </div>
               <ul className="grid gap-2 sm:grid-cols-3">
-                <li className="rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">Drafts stay hidden.</li>
-                <li className="rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">A third person cannot read the thread.</li>
-                <li className="rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">Genevin takes no payment.</li>
+                <li className="flex items-center rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">Drafts stay hidden.</li>
+                <li className="flex items-center rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">The thread stays private.</li>
+                <li className="flex items-center rounded-2xl border border-border bg-card px-3 py-3 text-sm text-muted-foreground">Genevin takes no payment.</li>
               </ul>
             </div>
           </div>
