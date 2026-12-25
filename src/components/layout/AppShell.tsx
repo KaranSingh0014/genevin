@@ -154,7 +154,7 @@ export function AppShell() {
             {brand.demoBanner}
           </p>
         ) : null}
-        <main id="main" className="page-enter mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">
+        <main key={location.pathname} id="main" className="page-enter mx-auto w-full max-w-6xl flex-1 px-4 py-6 md:px-8">
           <Outlet />
         </main>
         <footer className="px-4 pb-6 text-sm text-muted-foreground md:px-8">{brand.noMoney}</footer>

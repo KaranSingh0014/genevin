@@ -4,6 +4,7 @@ import { CITIES, NEEDS, SECTORS, STAGES } from "../config/vocab.ts"
 import { usePageTitle } from "../hooks/usePageTitle.ts"
 import { useStoreQuery } from "../hooks/useStoreQuery.ts"
 import { EmptyMessage, QueryGate } from "../components/StateMessage.tsx"
+import { Reveal } from "../components/motion/Reveal.tsx"
 import { StartupCard } from "../components/startup/StartupCard.tsx"
 import { Button } from "../components/ui/button.tsx"
 import { Input, Label, Select } from "../components/ui/controls.tsx"
@@ -103,8 +104,10 @@ export function DiscoverPage() {
           ) : (
             <div className="space-y-4">
               <div className={layout === "grid" ? "grid gap-4 md:grid-cols-2 xl:grid-cols-3" : "space-y-4"}>
-                {page.items.map((startup) => (
-                  <StartupCard key={startup.id} startup={startup} blind={blind} layout={layout} />
+                {page.items.map((startup, index) => (
+                  <Reveal key={startup.id} delay={Math.min(index, 6) * 70}>
+                    <StartupCard startup={startup} blind={blind} layout={layout} />
+                  </Reveal>
                 ))}
               </div>
               <div className="flex items-center justify-between text-sm">

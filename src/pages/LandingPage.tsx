@@ -75,7 +75,7 @@ export function LandingPage() {
 
   useEffect(() => {
     const done = () => setIntro(false)
-    const timer = window.setTimeout(done, reduce ? 0 : 900)
+    const timer = window.setTimeout(done, reduce ? 0 : 1400)
     return () => window.clearTimeout(timer)
   }, [reduce])
 
@@ -101,11 +101,25 @@ export function LandingPage() {
       const hero = document.querySelector(".gv-hero h1") as HTMLElement | null
       const ln1 = document.querySelector(".gv-hero .ln1") as HTMLElement | null
       const ln2 = document.querySelector(".gv-hero .ln2") as HTMLElement | null
-      if (!reduce && hero && ln1 && ln2) {
+      const photo = document.querySelector(".gv-photo") as HTMLElement | null
+      if (!reduce && !intro && hero && ln1 && ln2) {
         const pHero = Math.min(1, Math.max(0, window.scrollY / window.innerHeight))
         hero.style.transform = `translate3d(0, ${-0.4 * pHero * window.innerHeight}px, 0)`
         ln1.style.transform = `translate3d(${-pHero * 0.14 * window.innerWidth}px, 0, 0)`
         ln2.style.transform = `translate3d(${pHero * 0.14 * window.innerWidth}px, 0, 0)`
+        if (photo && window.innerWidth >= 900) photo.style.transform = `translate3d(-42%, ${pHero * 36}px, 0)`
+      }
+      const campaign = document.getElementById("campaign")
+      const c1 = document.querySelector(".gv-camp-copy .c1") as HTMLElement | null
+      const c2 = document.querySelector(".gv-camp-copy .c2") as HTMLElement | null
+      if (!reduce && campaign && c1 && c2) {
+        const q = Math.min(1, Math.max(0, (window.innerHeight - campaign.getBoundingClientRect().top) / (window.innerHeight * 0.85)))
+        const eased = 1 - (1 - q) ** 3
+        const shift = (1 - eased) * 0.18 * window.innerWidth
+        c1.style.transform = `translate3d(${-shift}px, 0, 0)`
+        c2.style.transform = `translate3d(${shift}px, 0, 0)`
+        c1.style.opacity = String(0.15 + 0.85 * eased)
+        c2.style.opacity = String(0.15 + 0.85 * eased)
       }
     }
     onScroll()
@@ -116,7 +130,7 @@ export function LandingPage() {
       window.removeEventListener("scroll", onScroll)
       window.removeEventListener("resize", onScroll)
     }
-  }, [reduce, items.length])
+  }, [reduce, intro, items.length])
 
   const current = looks[look]
   const slots = looks.map((_, index) => {
@@ -129,6 +143,16 @@ export function LandingPage() {
 
   return (
     <div className={`gv-home${intro ? " gv-intro" : ""}`}>
+      {intro && !reduce ? (
+        <div className="gv-intro-overlay" aria-hidden="true">
+          <div className="gv-intro-half top">
+            <Star />
+          </div>
+          <div className="gv-intro-half bot">
+            <Star />
+          </div>
+        </div>
+      ) : null}
       <header className={`gv-nav${scrolled ? " is-scrolled" : ""}`}>
         <a className="gv-logo" href="#hero">
           {brand.name}
@@ -173,8 +197,8 @@ export function LandingPage() {
           </div>
           <div className="gv-photo" style={{ backgroundImage: "url(/media/hero-founders.webp)" }} />
           <h1>
-            <span className="ln ln1">Ideas become</span>
-            <span className="ln ln2 it">Ventures.</span>
+            <span className="ln ln1"><span className="sc">Ideas become</span></span>
+            <span className="ln ln2 it"><span className="sc">Ventures.</span></span>
           </h1>
         </section>
 
