@@ -19,7 +19,7 @@ const looks = [
   {
     name: "Discover",
     meta: "Read a published pitch. Drafts stay hidden, including from a direct link.",
-    photo: "/media/hero-founders.webp",
+    photo: "/media/looppack-packaging.webp",
     tag: "Open the feed",
   },
   {
@@ -41,6 +41,33 @@ const looks = [
     tag: "Private thread",
   },
 ]
+
+function HeroStage() {
+  return (
+    <div className="gv-stage" aria-hidden="true">
+      <svg className="gv-stage-svg" viewBox="0 0 560 520">
+        <rect className="gv-stage-grid" x="28" y="28" width="504" height="464" />
+        <g className="gv-orbit gv-orbit-slow">
+          <circle cx="280" cy="248" r="168" />
+          <circle cx="280" cy="80" r="5" />
+        </g>
+        <g className="gv-orbit gv-orbit-fast">
+          <circle cx="280" cy="248" r="112" />
+          <rect x="386" y="242" width="12" height="12" />
+        </g>
+        <path className="gv-trace" d="M118 168 H280 V248 H442 V348 H168 V248" />
+        <g className="gv-star-spin">
+          <path d="M280 214c1.6 11.2 10.2 19.8 21.4 21.4-11.2 1.6-19.8 10.2-21.4 21.4-1.6-11.2-10.2-19.8-21.4-21.4 11.2-1.6 19.8-10.2 21.4-21.4z" />
+        </g>
+        <rect className="gv-runner" x="0" y="0" width="10" height="10" />
+      </svg>
+      <span className="gv-chip c1">Discover</span>
+      <span className="gv-chip c2">Publish</span>
+      <span className="gv-chip c3">Ask</span>
+      <span className="gv-chip c4">Talk</span>
+    </div>
+  )
+}
 
 function Star() {
   return (
@@ -101,7 +128,7 @@ export function LandingPage() {
       const hero = document.querySelector(".gv-hero h1") as HTMLElement | null
       const ln1 = document.querySelector(".gv-hero .ln1") as HTMLElement | null
       const ln2 = document.querySelector(".gv-hero .ln2") as HTMLElement | null
-      const photo = document.querySelector(".gv-photo") as HTMLElement | null
+      const photo = document.querySelector(".gv-stage") as HTMLElement | null
       if (!reduce && !intro && hero && ln1 && ln2) {
         const pHero = Math.min(1, Math.max(0, window.scrollY / window.innerHeight))
         hero.style.transform = `translate3d(0, ${-0.4 * pHero * window.innerHeight}px, 0)`
@@ -195,7 +222,7 @@ export function LandingPage() {
               <span className="arr">→</span>
             </Link>
           </div>
-          <div className="gv-photo" style={{ backgroundImage: "url(/media/hero-founders.webp)" }} />
+          <HeroStage />
           <h1>
             <span className="ln ln1"><span className="sc">Ideas become</span></span>
             <span className="ln ln2 it"><span className="sc">Ventures.</span></span>
@@ -284,7 +311,7 @@ export function LandingPage() {
 
         <section className="gv-campaign" id="campaign">
           <div className="gv-poster">
-            <img src="/media/hero-founders.webp" alt="Two founders working on a hardware prototype at a workshop bench." />
+            <img src="/media/skyplot-drone.webp" alt="A small mapping drone above a field." />
             <div className="wm bk">{brand.name}</div>
           </div>
           <div className="gv-camp-copy">
