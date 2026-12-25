@@ -1,19 +1,11 @@
-import { ArrowRight } from "../components/icons.tsx"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { Link } from "react-router-dom"
 import { brand } from "../config/brand.ts"
-import { SPOTLIGHT_ID, catalogFor } from "../demo/catalog.ts"
+import { catalogFor } from "../demo/catalog.ts"
 import { useStore } from "../data/store-context.tsx"
 import { usePageTitle } from "../hooks/usePageTitle.ts"
 import { useStoreQuery } from "../hooks/useStoreQuery.ts"
-import { Logo } from "../components/brand/Logo.tsx"
-import { StartupCard } from "../components/startup/StartupCard.tsx"
-import { buttonVariants } from "../components/ui/button.tsx"
 import { ThemeToggle } from "../components/ThemeToggle.tsx"
-import { Reveal } from "../components/motion/Reveal.tsx"
-import { ScrollProgress } from "../components/motion/ScrollProgress.tsx"
-import { Tilt } from "../components/motion/Tilt.tsx"
-
-const heroQuote = "A conversation opens only after the founder accepts."
 
 const nav = [
   { to: "/discover", label: "Discover" },
@@ -23,236 +15,282 @@ const nav = [
   { to: "/how-it-works", label: "How It Works" },
 ]
 
-const steps = [
-  { title: "Discover", body: "Read a published pitch. Drafts stay hidden, including from a direct link." },
-  { title: "Publish", body: "A founder saves a draft, previews it, and publishes when the words are ready. An idea is enough." },
-  { title: "Ask", body: "Someone else sends a purpose and a short note. A second pending request to the same startup is refused." },
-  { title: "Talk", body: "A private thread opens only after the founder accepts. A third person cannot read it." },
+const looks = [
+  {
+    name: "Discover",
+    meta: "Read a published pitch. Drafts stay hidden, including from a direct link.",
+    photo: "/media/hero-founders.webp",
+    tag: "Open the feed",
+  },
+  {
+    name: "Publish",
+    meta: "A founder saves a draft, previews it, and publishes when the words are ready.",
+    photo: "/media/axion-arm.webp",
+    tag: "An idea is enough",
+  },
+  {
+    name: "Ask",
+    meta: "Someone else sends a purpose and a short note. A second pending request is refused.",
+    photo: "/media/agrosense-field.webp",
+    tag: "Wait for accept",
+  },
+  {
+    name: "Talk",
+    meta: "A private thread opens only after the founder accepts. A third person cannot read it.",
+    photo: "/media/nila-chip.webp",
+    tag: "Private thread",
+  },
 ]
+
+function Star() {
+  return (
+    <svg className="gv-star" viewBox="0 0 24 24" aria-hidden="true">
+      <path fill="currentColor" d="M12 0c.9 6.3 5.7 11.1 12 12-6.3.9-11.1 5.7-12 12-.9-6.3-5.7-11.1-12-12C6.3 11.1 11.1 6.3 12 0z" />
+    </svg>
+  )
+}
 
 export function LandingPage() {
   usePageTitle("Home")
   const { store } = useStore()
   const demo = store.backend === "demo"
   const feed = useStoreQuery("landing-feed", (current) => current.searchStartups({ pageSize: 6 }))
-  const featured = (demo ? feed.data?.items.find((item) => item.id === SPOTLIGHT_ID) : undefined) ?? feed.data?.items[0]
-  const spotlight = featured ? catalogFor(featured.id) : null
+  const items = feed.data?.items ?? []
+  const [look, setLook] = useState(0)
+  const [scrolled, setScrolled] = useState(false)
+  const [intro, setIntro] = useState(true)
+  const dropRef = useRef<HTMLElement>(null)
+  const trackRef = useRef<HTMLDivElement>(null)
+  const fillRef = useRef<HTMLElement>(null)
+  const reduce = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, [])
+
   const questions = [
     { q: "Does Genevin take investment or a commission?", a: brand.noMoney },
     {
       q: "Are these startups real?",
-      a: demo
-        ? brand.demoBanner + " Nothing here is a live company filing."
-        : "A published startup is what its founder wrote. Genevin does not verify the claim.",
+      a: demo ? brand.demoBanner + " Nothing here is a live company filing." : "A published startup is what its founder wrote. Genevin does not verify the claim.",
     },
     { q: "When can two people message?", a: "Only after the recipient accepts an introduction or a proposal. Accepting does not share a pitch deck." },
-    {
-      q: "What does a reviewed milestone mean?",
-      a: demo
-        ? "In this demo, “Demonstration review” is a sample label. It is not an audit, and it does not prove a business claim."
-        : "A milestone is self-reported by the founder. It is not an audit, and it does not prove a business claim.",
-    },
   ]
 
+  useEffect(() => {
+    const done = () => setIntro(false)
+    const timer = window.setTimeout(done, reduce ? 0 : 900)
+    return () => window.clearTimeout(timer)
+  }, [reduce])
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 8)
+      const drop = dropRef.current
+      const track = trackRef.current
+      const fill = fillRef.current
+      if (!drop || !track || !fill) return
+      const stacked = window.innerWidth < 900
+      if (stacked) {
+        const max = track.scrollWidth - track.clientWidth
+        const p = max > 0 ? track.scrollLeft / max : 0
+        fill.style.transform = `scaleX(${0.375 + 0.625 * p})`
+        return
+      }
+      const max = Math.max(0, track.scrollWidth - (window.innerWidth - 88))
+      drop.style.height = `${window.innerHeight + max}px`
+      const p = max ? Math.min(1, Math.max(0, (window.scrollY - drop.offsetTop) / max)) : 0
+      track.style.transform = `translate3d(${-p * max}px,0,0)`
+      fill.style.transform = `scaleX(${0.375 + 0.625 * p})`
+      const hero = document.querySelector(".gv-hero h1") as HTMLElement | null
+      const ln1 = document.querySelector(".gv-hero .ln1") as HTMLElement | null
+      const ln2 = document.querySelector(".gv-hero .ln2") as HTMLElement | null
+      if (!reduce && hero && ln1 && ln2) {
+        const pHero = Math.min(1, Math.max(0, window.scrollY / window.innerHeight))
+        hero.style.transform = `translate3d(0, ${-0.4 * pHero * window.innerHeight}px, 0)`
+        ln1.style.transform = `translate3d(${-pHero * 0.14 * window.innerWidth}px, 0, 0)`
+        ln2.style.transform = `translate3d(${pHero * 0.14 * window.innerWidth}px, 0, 0)`
+      }
+    }
+    onScroll()
+    window.addEventListener("scroll", onScroll, { passive: true })
+    window.addEventListener("resize", onScroll)
+    trackRef.current?.addEventListener("scroll", onScroll, { passive: true })
+    return () => {
+      window.removeEventListener("scroll", onScroll)
+      window.removeEventListener("resize", onScroll)
+    }
+  }, [reduce, items.length])
+
+  const current = looks[look]
+  const slots = looks.map((_, index) => {
+    const rel = (index - look + looks.length) % looks.length
+    if (rel === 0) return { x: 0, s: 1, o: 1, z: 3 }
+    if (rel === 1) return { x: 220, s: 0.8, o: 0.6, z: 2 }
+    if (rel === looks.length - 1) return { x: -220, s: 0.8, o: 0.6, z: 2 }
+    return { x: 0, s: 0.6, o: 0, z: 1 }
+  })
+
   return (
-    <div className="min-h-screen bg-background">
-      <ScrollProgress />
-      <header className="border-b border-border bg-card/90 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4">
-          <Link to="/" aria-label={brand.name}>
-            <Logo />
+    <div className={`gv-home${intro ? " gv-intro" : ""}`}>
+      <header className={`gv-nav${scrolled ? " is-scrolled" : ""}`}>
+        <a className="gv-logo" href="#hero">
+          {brand.name}
+        </a>
+        <nav className="gv-links" aria-label="Primary">
+          {nav.map((item) => (
+            <Link key={item.to} to={item.to}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="gv-nav-right">
+          <ThemeToggle />
+          <Link to="/start" className="gv-btn light">
+            <span className="lbl">Get started</span>
           </Link>
-          <nav aria-label="Primary" className="hidden items-center gap-5 text-sm text-muted-foreground lg:flex">
-            {nav.map((item) => (
-              <Link key={item.to} to={item.to} className="hover:text-foreground">
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          <div className="flex items-center gap-2">
-            <ThemeToggle />
-            <Link to="/start" className="text-sm font-medium">
-              Sign in
-            </Link>
-            <Link to="/start" className={buttonVariants({ size: "sm" })}>
-              Get started
-            </Link>
-          </div>
         </div>
       </header>
+
       {demo ? (
-        <p role="note" className="bg-accent px-4 py-2 text-center text-sm text-accent-foreground">
+        <p role="note" style={{ margin: "70px 0 0", padding: "8px 16px", textAlign: "center", background: "#4f7fae", color: "#eceae7" }}>
           {brand.demoBanner}
         </p>
       ) : null}
-      <main>
-        <section className="relative overflow-x-clip">
-          <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-primary/10 blur-3xl" />
-          <div className="pointer-events-none absolute -right-16 bottom-0 h-72 w-72 rounded-full bg-accent blur-3xl" />
-          <div className="relative mx-auto grid max-w-6xl items-start gap-8 px-4 py-10 lg:grid-cols-2 lg:gap-12 lg:py-12">
-            <div className="page-enter space-y-5">
-              <p className="text-sm font-medium text-primary">{brand.alternate}</p>
-              <h1 className="text-4xl text-balance sm:text-5xl">Great ideas deserve a chance to grow.</h1>
-              <p className="max-w-xl text-lg text-muted-foreground">
-                Discover emerging startups, prove your progress, find collaborators and connect with people who can help your business grow.
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Link to="/discover" className={buttonVariants()}>
-                  Explore startups
-                </Link>
-                <Link to="/start" className={buttonVariants({ variant: "outline" })}>
-                  Publish your idea
-                </Link>
-              </div>
-              <p className="text-sm text-muted-foreground">{brand.tagline}</p>
-            </div>
-            <div className="space-y-4 lg:pt-6">
-              <div className="quote-stage hero-float">
-                <div className="quote-plate" aria-hidden="true" />
-                <Tilt className="quote-tilt" strength={1.8}>
-                  <figure className="quote-card">
-                    <blockquote>
-                      <p className="quote-line">
-                        {heroQuote.split(" ").map((word, index, words) => (
-                          <span key={`${word}-${index}`}>
-                            <span className="quote-word" style={{ animationDelay: `${index * 90}ms` }}>
-                              {word}
-                            </span>
-                            {index < words.length - 1 ? " " : null}
-                          </span>
-                        ))}
-                      </p>
-                    </blockquote>
-                  </figure>
-                </Tilt>
-              </div>
-              <ul className="grid gap-2">
-                <li className="rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground">Drafts stay hidden.</li>
-                <li className="rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground">The thread stays private.</li>
-                <li className="rounded-2xl border border-border bg-card px-4 py-3 text-sm text-muted-foreground">Genevin takes no payment.</li>
-              </ul>
-            </div>
-          </div>
-        </section>
 
-        <section className="mx-auto max-w-6xl space-y-4 px-4 pb-24">
-          <div className="flex items-end justify-between gap-3">
-            <h2 className="text-2xl">Featured startups</h2>
-            <Link to="/discover" className="inline-flex items-center gap-1 text-sm text-primary">
-              See the feed <ArrowRight className="h-4 w-4" />
+      <main>
+        <section className="gv-hero" id="hero">
+          <div className="gv-hero-ui">
+            <div className="gv-label">
+              <Star />
+              <span>{brand.alternate}</span>
+            </div>
+            <Link to="/discover" className="gv-btn">
+              <span className="lbl">Explore startups</span>
+              <span className="arr">→</span>
+            </Link>
+            <Link to="/start" className="gv-btn outline">
+              <span className="fill" />
+              <span className="lbl">Publish your idea</span>
+              <span className="arr">→</span>
             </Link>
           </div>
-          {featured ? (
-            <Reveal>
-            <article className="grid overflow-hidden rounded-[20px] border border-border bg-card shadow-sm lg:grid-cols-[1.4fr_1fr]">
-              {spotlight ? (
-                <img src={spotlight.photo} alt={spotlight.photoAlt} className="h-64 w-full object-cover lg:h-full" />
-              ) : (
-                <div className="flex h-64 items-center justify-center bg-accent font-display text-5xl text-primary lg:h-full">{featured.name.slice(0, 1)}</div>
-              )}
-              <div className="space-y-3 p-6">
-                <p className="text-xs font-medium tracking-wide text-primary">STARTUP SPOTLIGHT</p>
-                <h3 className="text-3xl">{featured.name}</h3>
-                <p className="text-muted-foreground">{featured.pitch}</p>
-                <p className="text-sm">
-                  {featured.sector} · {featured.city} · {featured.stage}
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  <Link to={`/startups/${featured.id}`} className={buttonVariants()}>
-                    View startup
-                  </Link>
-                  <Link to="/saved" className={buttonVariants({ variant: "outline" })}>
-                    Saved startups
-                  </Link>
-                </div>
-              </div>
-            </article>
-            </Reveal>
-          ) : null}
-          {feed.status === "loading" ? <div className="min-h-40" aria-hidden="true" /> : null}
-          {feed.status === "ready" && (feed.data?.items.length ?? 0) === 0 ? (
-            <Reveal>
-              <div className="flex flex-col gap-4 rounded-[20px] border border-border bg-card px-5 py-5 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-lg">No startup is published yet.</p>
-                  <p className="mt-1 text-sm text-muted-foreground">Published pitches will show here.</p>
-                </div>
-                <div className="flex flex-wrap gap-3">
-                  <Link to="/start" className={buttonVariants()}>
-                    Publish your idea
-                  </Link>
-                  <Link to="/discover" className={buttonVariants({ variant: "outline" })}>
-                    Open the feed
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
-          ) : null}
-          {(feed.data?.items.length ?? 0) > 0 ? (
-            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              {feed.data?.items.slice(0, 3).map((startup) => (
-                <Reveal key={startup.id}>
-                  <StartupCard startup={startup} />
-                </Reveal>
+          <div className="gv-photo" style={{ backgroundImage: "url(/media/hero-founders.webp)" }} />
+          <h1>
+            <span className="ln ln1">Ideas become</span>
+            <span className="ln ln2 it">Ventures.</span>
+          </h1>
+        </section>
+
+        <section className="gv-runway" id="runway">
+          <h2 className="bk">How it works</h2>
+          <div className="gv-ring">
+            {looks.map((item, index) => (
+              <figure
+                key={item.name}
+                className="gv-card-model"
+                style={{
+                  backgroundImage: `url(${item.photo})`,
+                  transform: `translate3d(${slots[index].x}px,0,0) scale(${slots[index].s})`,
+                  opacity: slots[index].o,
+                  zIndex: slots[index].z,
+                }}
+              >
+                <figcaption>
+                  <strong>{item.name}</strong>
+                  <span>{item.tag}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <div className="gv-controls">
+            <button className="gv-circ" type="button" aria-label="Previous step" onClick={() => setLook((look + looks.length - 1) % looks.length)}>
+              ←
+            </button>
+            <div className="gv-pager">
+              {looks.map((item, index) => (
+                <button key={item.name} type="button" className={index === look ? "on" : ""} onClick={() => setLook(index)}>
+                  {index + 1}
+                </button>
               ))}
             </div>
-          ) : null}
-        </section>
-
-        <section className="bg-card py-12">
-          <div className="mx-auto max-w-6xl space-y-6 px-4">
-            <h2 className="text-2xl">From a pitch to a conversation</h2>
-            <div className="grid gap-6 md:grid-cols-4">
-            {steps.map((step, index) => (
-              <Reveal key={step.title} delay={index * 70} className="h-full">
-                <article className="flex h-full flex-col gap-3 rounded-2xl border border-border bg-background p-5 shadow-sm">
-                  <p className="font-display text-2xl text-primary">0{index + 1}</p>
-                  <h3 className="text-xl">{step.title}</h3>
-                  <p className="text-sm leading-6 text-muted-foreground">{step.body}</p>
-                </article>
-              </Reveal>
-            ))}
-            </div>
+            <button className="gv-circ" type="button" aria-label="Next step" onClick={() => setLook((look + 1) % looks.length)}>
+              →
+            </button>
+          </div>
+          <div className="gv-panel">
+            <p className="gv-label">
+              <span className="gv-sq" />
+              Look {look + 1} / Genevin
+            </p>
+            <h3>{current.name}</h3>
+            <p style={{ color: "#565957" }}>{current.meta}</p>
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-6xl gap-6 px-4 py-12 lg:grid-cols-2">
-          <Reveal>
-          <article className="space-y-3 rounded-[20px] border border-border bg-card p-6">
-            <h2 className="text-2xl">Proof of progress</h2>
-            <p className="text-muted-foreground">A timeline of what the founder says happened. A sample review label is never treated as proof that a customer paid or a pilot succeeded.</p>
-            <Link to="/progress" className="text-sm text-primary">
-              Open a timeline
-            </Link>
-          </article>
-          </Reveal>
-          <Reveal>
-          <article className="space-y-3 rounded-[20px] border border-border bg-card p-6">
-            <h2 className="text-2xl">Startup passport</h2>
-            <p className="text-muted-foreground">A shareable page with the problem, the solution, the stage, and what the startup needs now. Contact emails stay off the public page.</p>
-            <Link to="/passport" className="text-sm text-primary">
-              Open a passport
-            </Link>
-          </article>
-          </Reveal>
+        <section className="gv-drop" id="drop" ref={dropRef}>
+          <div className="gv-drop-pin">
+            <div className="gv-drop-hd">
+              <h2 className="bk">Featured</h2>
+              <Link to="/discover">See the feed →</Link>
+            </div>
+            <div className="gv-track" ref={trackRef}>
+              {(items.length ? items : looks.map((item, index) => ({ id: item.name, name: item.name, pitch: item.meta, sector: `0${index + 1}`, city: "Genevin", stage: item.tag }))).map((startup, index) => {
+                const photo = "id" in startup && catalogFor(startup.id)?.photo ? catalogFor(startup.id)!.photo : looks[index % looks.length].photo
+                const href = items.length ? `/startups/${startup.id}` : "/how-it-works"
+                return (
+                  <Link key={startup.id} to={href} className="gv-drop-card">
+                    <div className="ph" style={{ backgroundImage: `url(${photo})` }} />
+                    <div className="meta">
+                      <div className="cl">
+                        <span className="gv-sq" />
+                        {index + 1} / {startup.sector}
+                      </div>
+                      <h3>{startup.name}</h3>
+                      <p>{startup.pitch}</p>
+                    </div>
+                  </Link>
+                )
+              })}
+            </div>
+            <div className="gv-prog">
+              <i ref={fillRef} style={{ transform: "scaleX(0.375)" }} />
+            </div>
+            {feed.status === "ready" && items.length === 0 ? (
+              <p style={{ padding: "24px 48px 0" }}>No startup is published yet. Published pitches will show here.</p>
+            ) : null}
+          </div>
         </section>
 
-        <section className="mx-auto max-w-6xl space-y-3 px-4 pb-12">
-          <h2 className="text-2xl">Questions</h2>
+        <section className="gv-campaign" id="campaign">
+          <div className="gv-poster">
+            <img src="/media/hero-founders.webp" alt="Two founders working on a hardware prototype at a workshop bench." />
+            <div className="wm bk">{brand.name}</div>
+          </div>
+          <div className="gv-camp-copy">
+            <p className="gv-label">
+              <span className="gv-sq" />
+              {brand.tagline}
+            </p>
+            <h2>
+              <span className="c1">A conversation</span>
+              <span className="c2">After accept.</span>
+            </h2>
+            <p style={{ maxWidth: 420, color: "#c2bdb7" }}>A private thread opens only after the founder accepts. Genevin takes no payment.</p>
+            <Link to="/start" className="gv-btn light" style={{ marginTop: 28 }}>
+              <span className="lbl">Publish your idea</span>
+              <span className="arr">→</span>
+            </Link>
+          </div>
+        </section>
+
+        <section className="gv-faq">
+          <h2 className="bk">Questions</h2>
           {questions.map((item) => (
-            <details key={item.q} className="rounded-2xl border border-border bg-card px-4 py-3">
-              <summary className="cursor-pointer font-medium">{item.q}</summary>
-              <p className="pt-2 text-sm text-muted-foreground">{item.a}</p>
+            <details key={item.q}>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
             </details>
           ))}
         </section>
       </main>
-      <footer className="border-t border-border px-4 py-8 text-sm text-muted-foreground">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-          <Logo />
-          <p>{brand.noMoney}</p>
-        </div>
-      </footer>
+      <footer className="gv-foot">{brand.noMoney}</footer>
     </div>
   )
 }

@@ -3,8 +3,9 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme inline {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Archivo Black", "Archivo", ui-sans-serif, sans-serif;
+  --font-italic: "Bodoni Moda", serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -24,21 +25,21 @@
 
 :root {
   color-scheme: light;
-  --background: #f7f8fb;
-  --foreground: #141d30;
-  --card: #ffffff;
-  --card-foreground: #141d30;
-  --primary: #294fea;
-  --primary-foreground: #ffffff;
-  --secondary: #eef1f6;
-  --secondary-foreground: #141d30;
-  --muted: #eef1f6;
-  --muted-foreground: #58657b;
-  --accent: #e8edff;
-  --accent-foreground: #1d3bb8;
+  --background: #eceae7;
+  --foreground: #151919;
+  --card: #f4f3f1;
+  --card-foreground: #151919;
+  --primary: #4f7fae;
+  --primary-foreground: #eceae7;
+  --secondary: #c2bdb7;
+  --secondary-foreground: #151919;
+  --muted: #c2bdb7;
+  --muted-foreground: #565957;
+  --accent: #d7e3ee;
+  --accent-foreground: #151919;
   --destructive: #8d1d1d;
-  --border: #e1e6ee;
-  --ring: #294fea;
+  --border: #a9a7a3;
+  --ring: #4f7fae;
   --success: #08785c;
   --warning: #d97706;
   --navy: #101828;
@@ -46,21 +47,21 @@
 
 .dark {
   color-scheme: dark;
-  --background: #0b1019;
-  --foreground: #f1f5fe;
-  --card: #161e2b;
-  --card-foreground: #f1f5fe;
-  --primary: #8ea8ff;
-  --primary-foreground: #101828;
-  --secondary: #1c2636;
-  --secondary-foreground: #f1f5fe;
-  --muted: #1c2636;
-  --muted-foreground: #b7c3d6;
-  --accent: #243156;
-  --accent-foreground: #dbe4ff;
+  --background: #151919;
+  --foreground: #eceae7;
+  --card: #1c2121;
+  --card-foreground: #eceae7;
+  --primary: #7aa3c7;
+  --primary-foreground: #151919;
+  --secondary: #2a2d2d;
+  --secondary-foreground: #eceae7;
+  --muted: #2a2d2d;
+  --muted-foreground: #b7b4b0;
+  --accent: #24343f;
+  --accent-foreground: #eceae7;
   --destructive: #ffb4b4;
-  --border: #293449;
-  --ring: #8ea8ff;
+  --border: #3a3f3f;
+  --ring: #7aa3c7;
   --success: #3dbe98;
   --warning: #f5b942;
   --navy: #f1f5fe;
@@ -74,6 +75,8 @@ body {
   font-family: var(--font-sans);
   font-size: 1rem;
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
 }
 
 h1,

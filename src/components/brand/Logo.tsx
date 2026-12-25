@@ -23,7 +23,7 @@ export function Logo({ className, word = true }: { className?: string; word?: bo
   return (
     <span className={cn("inline-flex items-center gap-2 text-foreground", className)}>
       <LogoMark />
-      {word ? <span className="font-display text-lg font-semibold tracking-tight">{brand.name}</span> : null}
+      {word ? <span className="font-display text-lg tracking-tight uppercase">{brand.name}</span> : null}
     </span>
   )
 }
