@@ -3,7 +3,7 @@ import type { ComponentProps } from "react"
 import { cn } from "../../lib/utils.ts"
 
 const controlClass =
-  "w-full rounded-md border border-border bg-card px-3 py-2 text-base text-foreground placeholder:text-muted-foreground disabled:opacity-60"
+  "w-full border border-foreground bg-card px-3 py-2 text-base text-foreground placeholder:text-muted-foreground disabled:opacity-60"
 
 export function Label({ className, ...props }: ComponentProps<typeof LabelPrimitive.Root>) {
   return <LabelPrimitive.Root className={cn("text-sm font-medium", className)} {...props} />

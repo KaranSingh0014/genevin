@@ -18,7 +18,7 @@ export function StartupCard({ startup, blind = false, layout = "grid" }: { start
   const card = (
     <article
       className={cn(
-        "group relative flex overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md",
+        "group relative flex overflow-hidden border border-foreground bg-card transition duration-200",
         layout === "list" ? "flex-col sm:flex-row" : "flex-col",
       )}
     >
@@ -43,7 +43,7 @@ export function StartupCard({ startup, blind = false, layout = "grid" }: { start
         type="button"
         aria-pressed={marked}
         aria-label={marked ? `Remove ${title} from saved` : `Save ${title}`}
-        className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center rounded-full bg-card/95 text-foreground shadow-sm"
+        className="absolute right-3 top-3 z-20 inline-flex h-10 w-10 items-center justify-center border border-foreground bg-card text-foreground"
         onClick={() => saved.toggle(startup.id)}
       >
         <Bookmark className="h-4 w-4" fill={marked ? "currentColor" : "none"} />
@@ -52,10 +52,10 @@ export function StartupCard({ startup, blind = false, layout = "grid" }: { start
         <span className="sr-only">Open {title}</span>
         <div className="flex items-start justify-between gap-3">
           <span className="flex items-center gap-2">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-accent font-display text-sm text-accent-foreground">
+            <span className="inline-flex h-8 w-8 items-center justify-center bg-foreground font-display text-sm text-background">
               {(blind ? "P" : startup.name).slice(0, 1)}
             </span>
-            <span className="font-display text-lg font-semibold">{title}</span>
+            <span className="font-display text-lg uppercase">{title}</span>
           </span>
           <Badge>{startup.stage}</Badge>
         </div>

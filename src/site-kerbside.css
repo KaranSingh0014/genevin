@@ -1,0 +1,60 @@
+/* Kerbside skin for every Genevin screen except the home page, which has its own sheet. */
+
+body:not(:has(.gv-home)) {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body:not(:has(.gv-home)) h1,
+body:not(:has(.gv-home)) h2,
+body:not(:has(.gv-home)) h3 {
+  font-family: "Archivo Black", "Archivo", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+body:not(:has(.gv-home)) .rounded-2xl,
+body:not(:has(.gv-home)) .rounded-xl,
+body:not(:has(.gv-home)) .rounded-lg,
+body:not(:has(.gv-home)) .rounded-md,
+body:not(:has(.gv-home)) .rounded-\[14px\],
+body:not(:has(.gv-home)) .rounded-\[20px\],
+body:not(:has(.gv-home)) .rounded-full {
+  border-radius: 0;
+}
+
+body:not(:has(.gv-home)) input,
+body:not(:has(.gv-home)) select,
+body:not(:has(.gv-home)) textarea {
+  border-radius: 0;
+  border-color: var(--foreground);
+  background: var(--card);
+}
+
+body:not(:has(.gv-home)) article,
+body:not(:has(.gv-home)) details,
+body:not(:has(.gv-home)) aside,
+body:not(:has(.gv-home)) li {
+  box-shadow: none;
+}
+
+body:not(:has(.gv-home)) .border-border {
+  border-color: var(--foreground);
+}
+
+.gv-site-btn {
+  border-radius: 0;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.gv-site-btn:hover {
+  transform: none;
+}
+
+.gv-mark {
+  border-radius: 0;
+}

@@ -48,8 +48,8 @@ function SideLink({ to, label, icon: Icon, end }: { to: string; label: string; i
       className={({ isActive }) => {
         const active = label === "Startup feed" ? feed : label === "Discover" ? isActive && !feed : isActive
         return cn(
-          "flex items-center gap-2 rounded-[14px] px-3 py-2 text-sm text-muted-foreground",
-          active && "bg-accent font-medium text-accent-foreground",
+          "flex items-center gap-2 px-3 py-2 text-xs font-bold uppercase tracking-wide text-muted-foreground",
+          active && "bg-foreground text-background",
         )
       }}
     >
@@ -62,7 +62,7 @@ function SideLink({ to, label, icon: Icon, end }: { to: string; label: string; i
 function Group({ title, children }: { title: string; children: ReactNode }) {
   return (
     <div className="space-y-1">
-      <p className="px-3 text-xs font-medium tracking-wide text-muted-foreground">{title}</p>
+      <p className="px-3 text-[11px] font-bold uppercase tracking-wide text-muted-foreground">{title}</p>
       {children}
     </div>
   )
@@ -85,15 +85,15 @@ export function AppShell() {
   }
 
   return (
-    <div className="min-h-screen bg-background md:grid md:grid-cols-[240px_minmax(0,1fr)]">
+    <div className="gv-site min-h-screen bg-background md:grid md:grid-cols-[240px_minmax(0,1fr)]">
       <ScrollProgress />
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-[14px] focus:bg-card focus:px-3 focus:py-2"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-card focus:px-3 focus:py-2"
       >
         Skip to content
       </a>
-      <aside className="hidden border-r border-border bg-card md:flex md:min-h-screen md:flex-col md:justify-between md:px-3 md:py-5">
+      <aside className="hidden border-r border-foreground bg-background md:flex md:min-h-screen md:flex-col md:justify-between md:px-3 md:py-5">
         <div className="space-y-6">
           <Link to="/discover" className="px-2">
             <Logo />
@@ -118,7 +118,7 @@ export function AppShell() {
         </div>
       </aside>
       <div className="flex min-w-0 flex-col pb-24 md:pb-0">
-        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-card/95 px-4 backdrop-blur md:h-20 md:px-8">
+        <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-foreground bg-background px-4 md:h-20 md:px-8">
           <Link to="/discover" className="md:hidden">
             <Logo word={false} />
           </Link>
@@ -129,20 +129,20 @@ export function AppShell() {
               type="search"
               placeholder="Search"
               aria-label="Search startups"
-              className="h-11 w-full rounded-[14px] border border-border bg-background pl-9 pr-3 text-sm"
+              className="h-11 w-full border border-foreground bg-card pl-9 pr-3 text-sm"
             />
           </form>
           <Link
             to={actor ? "/my/startups/new" : "/start"}
-            className="inline-flex h-11 items-center gap-1 rounded-[14px] bg-primary px-3 text-sm font-medium text-primary-foreground"
+            className="gv-site-btn inline-flex h-11 items-center gap-1 bg-foreground px-3 text-xs font-bold uppercase tracking-wide text-background"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">Publish startup</span>
           </Link>
-          <Link to="/inbox" aria-label={waiting ? `Messages, ${waiting} waiting` : "Messages"} className="relative inline-flex h-11 w-11 items-center justify-center rounded-[14px] border border-border">
+          <Link to="/inbox" aria-label={waiting ? `Messages, ${waiting} waiting` : "Messages"} className="relative inline-flex h-11 w-11 items-center justify-center border border-foreground">
             <Inbox className="h-4 w-4" />
             {waiting > 0 ? (
-              <span className="absolute right-1 top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] text-primary-foreground">
+              <span className="absolute right-1 top-1 inline-flex h-4 min-w-4 items-center justify-center bg-foreground px-1 text-[10px] text-background">
                 {waiting}
               </span>
             ) : null}
@@ -150,7 +150,7 @@ export function AppShell() {
           <IdentityMenu />
         </header>
         {store.backend === "demo" ? (
-          <p role="note" className="bg-accent px-4 py-2 text-center text-sm text-accent-foreground">
+          <p role="note" className="bg-primary px-4 py-2 text-center text-sm text-primary-foreground">
             {brand.demoBanner}
           </p>
         ) : null}
@@ -159,7 +159,7 @@ export function AppShell() {
         </main>
         <footer className="px-4 pb-6 text-sm text-muted-foreground md:px-8">{brand.noMoney}</footer>
       </div>
-      <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-border bg-card md:hidden">
+      <nav aria-label="Mobile" className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-foreground bg-background md:hidden">
         {[
           { to: "/discover", label: "Home", icon: Compass, active: location.pathname === "/discover" && !feed },
           { to: "/discover?view=list", label: "Explore", icon: LayoutGrid, active: feed },
@@ -170,7 +170,7 @@ export function AppShell() {
           <NavLink
             key={item.label}
             to={item.to}
-            className={() => cn("flex flex-col items-center gap-1 py-2 text-[11px] text-muted-foreground", item.active && "text-primary")}
+            className={() => cn("flex flex-col items-center gap-1 py-2 text-[11px] font-bold uppercase tracking-wide text-muted-foreground", item.active && "text-foreground")}
           >
             <item.icon className="h-5 w-5" aria-hidden="true" />
             {item.label}

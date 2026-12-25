@@ -4,13 +4,13 @@ import type { ComponentProps } from "react"
 import { cn } from "../../lib/utils.ts"
 
 export const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-[14px] text-sm font-medium transition duration-200 hover:-translate-y-0.5 disabled:pointer-events-none disabled:opacity-50",
+  "gv-site-btn inline-flex items-center justify-center gap-2 text-sm transition duration-200 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        default: "bg-foreground text-background hover:opacity-90",
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
-        outline: "border border-border bg-card hover:bg-accent",
+        outline: "border border-foreground bg-transparent text-foreground hover:bg-foreground hover:text-background",
         ghost: "hover:bg-accent",
         destructive: "bg-[#7f1d1d] text-white hover:bg-[#661616]",
       },

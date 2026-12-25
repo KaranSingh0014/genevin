@@ -3,10 +3,10 @@ import { ThemeToggle } from "../components/ThemeToggle.tsx"
 
 export function SetupPage() {
   return (
-    <div className="min-h-screen">
+    <div className="gv-site min-h-screen">
       <header className="border-b border-border">
         <div className="mx-auto flex max-w-3xl items-center justify-between px-4 py-4">
-          <p className="font-serif text-3xl">{brand.name}</p>
+          <p className="font-display text-3xl uppercase">{brand.name}</p>
           <ThemeToggle />
         </div>
       </header>

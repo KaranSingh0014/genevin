@@ -146,12 +146,12 @@ export function OnboardingPage() {
   const hosted = store.backend === "hosted"
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="gv-site min-h-screen bg-background">
       <header className="mx-auto flex max-w-3xl items-center justify-between px-4 py-5">
         <Link to="/">
           <Logo />
         </Link>
-        <Link to="/discover" className="text-sm text-muted-foreground">
+        <Link to="/discover" className="text-xs font-bold uppercase tracking-wide text-muted-foreground">
           Skip to the feed
         </Link>
       </header>
@@ -171,8 +171,8 @@ export function OnboardingPage() {
                 type="button"
                 aria-pressed={reason === item.id}
                 className={cn(
-                  "w-full rounded-2xl border border-border bg-card px-4 py-3 text-left text-sm",
-                  reason === item.id && "border-primary bg-accent",
+                  "w-full border border-foreground bg-card px-4 py-3 text-left text-sm",
+                  reason === item.id && "bg-foreground text-background",
                 )}
                 onClick={() => {
                   setReason(item.id)
