@@ -42,29 +42,53 @@ const looks = [
   },
 ]
 
+const scenes = [
+  { step: "01", name: "Publish", title: "A short pitch", line: "The draft stays hidden until the founder publishes.", meter: "38%" },
+  { step: "02", name: "Ask", title: "A request arrives", line: "A purpose and a short note. A second request is refused.", meter: "67%" },
+  { step: "03", name: "Talk", title: "The thread opens", line: "Only after accept. A third person cannot read it.", meter: "100%" },
+]
+
 function HeroStage() {
+  const reduce = useMemo(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches, [])
+  const [scene, setScene] = useState(0)
+
+  useEffect(() => {
+    if (reduce) return
+    const timer = window.setInterval(() => setScene((current) => (current + 1) % scenes.length), 2800)
+    return () => window.clearInterval(timer)
+  }, [reduce])
+
+  const current = scenes[scene]
+
   return (
     <div className="gv-stage" aria-hidden="true">
-      <svg className="gv-stage-svg" viewBox="0 0 560 520">
-        <rect className="gv-stage-grid" x="28" y="28" width="504" height="464" />
-        <g className="gv-orbit gv-orbit-slow">
-          <circle cx="280" cy="248" r="168" />
-          <circle cx="280" cy="80" r="5" />
-        </g>
-        <g className="gv-orbit gv-orbit-fast">
-          <circle cx="280" cy="248" r="112" />
-          <rect x="386" y="242" width="12" height="12" />
-        </g>
-        <path className="gv-trace" d="M118 168 H280 V248 H442 V348 H168 V248" />
-        <g className="gv-star-spin">
-          <path d="M280 214c1.6 11.2 10.2 19.8 21.4 21.4-11.2 1.6-19.8 10.2-21.4 21.4-1.6-11.2-10.2-19.8-21.4-21.4 11.2-1.6 19.8-10.2 21.4-21.4z" />
-        </g>
-        <rect className="gv-runner" x="0" y="0" width="10" height="10" />
-      </svg>
-      <span className="gv-chip c1">Discover</span>
-      <span className="gv-chip c2">Publish</span>
-      <span className="gv-chip c3">Ask</span>
-      <span className="gv-chip c4">Talk</span>
+      <div className="gv-ui">
+        <div className="gv-ui-top">
+          <span>Genevin</span>
+          <i />
+        </div>
+        <div className="gv-ui-steps">
+          {scenes.map((item, index) => (
+            <b key={item.step} className={index === scene ? "on" : ""}>
+              {item.step} {item.name}
+            </b>
+          ))}
+        </div>
+        <div className="gv-ui-card" key={current.step}>
+          <p>{current.name}</p>
+          <strong>{current.title}</strong>
+          <span>{current.line}</span>
+          <em>
+            <i style={{ width: current.meter }} />
+          </em>
+        </div>
+        <div className="gv-ui-list">
+          <span />
+          <span />
+          <span />
+        </div>
+        <div className="gv-ui-scan" />
+      </div>
     </div>
   )
 }
@@ -237,12 +261,12 @@ export function LandingPage() {
                 key={item.name}
                 className="gv-card-model"
                 style={{
-                  backgroundImage: `url(${item.photo})`,
                   transform: `translate3d(${slots[index].x}px,0,0) scale(${slots[index].s})`,
                   opacity: slots[index].o,
                   zIndex: slots[index].z,
                 }}
               >
+                <span className="shot" style={{ backgroundImage: `url(${item.photo})`, animationDelay: `${index * 0.7}s` }} />
                 <figcaption>
                   <strong>{item.name}</strong>
                   <span>{item.tag}</span>
@@ -287,7 +311,9 @@ export function LandingPage() {
                 const href = items.length ? `/startups/${startup.id}` : "/how-it-works"
                 return (
                   <Link key={startup.id} to={href} className="gv-drop-card">
-                    <div className="ph" style={{ backgroundImage: `url(${photo})` }} />
+                    <div className="ph">
+                      <span className="shot" style={{ backgroundImage: `url(${photo})`, animationDelay: `${index * 0.55}s` }} />
+                    </div>
                     <div className="meta">
                       <div className="cl">
                         <span className="gv-sq" />
