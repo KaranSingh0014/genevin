@@ -43,7 +43,7 @@ const catalog: Record<string, StartupCatalog> = import.meta.env.DEV
   ? {
   [DEMO_IDS.agrosense]: {
     photo: "/media/agrosense-field.webp",
-    photoAlt: "A white soil-moisture sensor standing in a green field at sunrise.",
+    photoAlt: "A white solar soil probe standing in a tray of soil.",
     businessModel: "A hardware probe plus a seasonal visit plan for a farm. Genevin does not collect the fee.",
     audience: "Small farms around Vadodara that irrigate on a schedule.",
     advantage: "The page says whether a plot needs water today, in one sentence.",
@@ -60,7 +60,7 @@ const catalog: Record<string, StartupCatalog> = import.meta.env.DEV
   },
   [DEMO_IDS.kiln]: {
     photo: "/media/axion-arm.webp",
-    photoAlt: "A white and blue robotic arm on a studio table.",
+    photoAlt: "A white and blue robotic arm on a warm grey studio surface.",
     businessModel: "Sell the arm to a workshop and train one supervisor. No payment runs through Genevin.",
     audience: "Small manufacturing workshops in Bengaluru.",
     advantage: "The arm fits on a bench and is taught by moving it, not by writing code.",
@@ -77,7 +77,7 @@ const catalog: Record<string, StartupCatalog> = import.meta.env.DEV
   },
   [DEMO_IDS.classrelay]: {
     photo: "/media/looppack-packaging.webp",
-    photoAlt: "Pale sugarcane-fibre food trays on a wooden table.",
+    photoAlt: "A stack of pale sugarcane-fibre food trays on a warm grey surface.",
     businessModel: "Kitchens buy trays by the stack. Genevin does not take the order.",
     audience: "Cloud kitchens in Pune packing hot meals.",
     advantage: "The tray is pressed from sugarcane waste the mills already have.",
@@ -91,7 +91,7 @@ const catalog: Record<string, StartupCatalog> = import.meta.env.DEV
   },
   [DEMO_IDS.coldroute]: {
     photo: "/media/veyra-ring.webp",
-    photoAlt: "A matte black smart ring on a lavender studio background.",
+    photoAlt: "A matte black smart ring on a warm grey studio surface.",
     businessModel: "People buy the ring. The morning note is not a medical diagnosis, and Genevin does not sell it.",
     audience: "Amateur runners in Mumbai who want a recovery note.",
     advantage: "A ring is easier to sleep in than a wrist band.",
@@ -109,7 +109,7 @@ const catalog: Record<string, StartupCatalog> = import.meta.env.DEV
   },
   [DEMO_IDS.yard]: {
     photo: "/media/voltway-scooter.webp",
-    photoAlt: "A yellow electric scooter on a sunny city street.",
+    photoAlt: "A yellow electric scooter on a warm grey studio floor.",
     businessModel: "A campus or shop hosts the scooter and a battery counter. Genevin does not take fares.",
     audience: "Short campus and neighbourhood trips in Ahmedabad.",
     advantage: "The battery swaps at a counter, so the rider does not wait on a charger.",
@@ -123,7 +123,7 @@ const catalog: Record<string, StartupCatalog> = import.meta.env.DEV
   },
   [DEMO_IDS.bazaar]: {
     photo: "/media/nila-chip.webp",
-    photoAlt: "A semiconductor die with gold wires on a dark blue circuit board.",
+    photoAlt: "A small teaching circuit board on a warm grey studio surface.",
     businessModel: "Colleges buy a lab board and a written lab note. Genevin does not process the purchase.",
     audience: "Electronics students who need to see a real die.",
     advantage: "The die is meant to be looked at and explained, not hidden in a module.",
@@ -137,7 +137,7 @@ const catalog: Record<string, StartupCatalog> = import.meta.env.DEV
   },
   [DEMO_IDS.loom]: {
     photo: "/media/skyplot-drone.webp",
-    photoAlt: "A white mapping drone flying above green farmland.",
+    photoAlt: "A white mapping drone resting on a warm grey studio surface.",
     businessModel: "A grower pays for a flight and a canopy map. Genevin does not collect that fee.",
     audience: "Grape growers near Nashik.",
     advantage: "The map marks thin canopy so the walk starts at the right row.",

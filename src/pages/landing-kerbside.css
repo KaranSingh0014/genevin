@@ -518,7 +518,7 @@
   height: 360px;
   margin-left: calc(min(280px, 42vw) / -2);
   transform-origin: 50% 100%;
-  background: #c2bdb7;
+  background: #bfbab6;
   overflow: hidden;
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -526,20 +526,46 @@
 .gv-card-model .shot,
 .gv-drop-card .shot {
   position: absolute;
-  inset: -8%;
-  background: center/cover no-repeat;
-  animation: gv-ken 9s ease-in-out infinite alternate;
+  inset: -12%;
+  background: center 42% / cover no-repeat;
+  animation: gv-ken 7.5s ease-in-out infinite alternate;
   will-change: transform;
+}
+
+.gv-card-model:nth-child(even) .shot,
+.gv-drop-card:nth-child(even) .shot {
+  animation-name: gv-ken-alt;
+}
+
+.gv-card-model .sheen,
+.gv-drop-card .sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(105deg, transparent 32%, rgba(255, 255, 255, 0.34) 50%, transparent 68%);
+  animation: gv-sheen 5.2s ease-in-out infinite;
 }
 
 .gv-drop-card:hover .shot,
 .gv-card-model:hover .shot {
-  animation-duration: 4.5s;
+  animation-duration: 3.8s;
 }
 
 @keyframes gv-ken {
-  from { transform: scale(1.04) translate3d(-2%, 1%, 0); }
-  to { transform: scale(1.16) translate3d(2%, -2%, 0); }
+  from { transform: scale(1.08) translate3d(-3.5%, 2.2%, 0); }
+  to { transform: scale(1.22) translate3d(3.5%, -3%, 0); }
+}
+
+@keyframes gv-ken-alt {
+  from { transform: scale(1.1) translate3d(3.2%, -2%, 0); }
+  to { transform: scale(1.24) translate3d(-3.2%, 2.6%, 0); }
+}
+
+@keyframes gv-sheen {
+  0% { transform: translateX(-90%); opacity: 0; }
+  28% { opacity: 1; }
+  62% { transform: translateX(90%); opacity: 0; }
+  100% { transform: translateX(90%); opacity: 0; }
 }
 
 .gv-card-model figcaption {
@@ -657,7 +683,7 @@
 
 .gv-drop-card .ph {
   position: relative;
-  height: 240px;
+  height: 292px;
   overflow: hidden;
   background: #bfbab6;
 }
@@ -918,7 +944,9 @@
   .gv-ui-list span,
   .gv-ui-scan,
   .gv-card-model .shot,
-  .gv-drop-card .shot {
+  .gv-drop-card .shot,
+  .gv-card-model .sheen,
+  .gv-drop-card .sheen {
     animation: none !important;
   }
 }

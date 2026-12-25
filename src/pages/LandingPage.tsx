@@ -19,25 +19,25 @@ const looks = [
   {
     name: "Discover",
     meta: "Read a published pitch. Drafts stay hidden, including from a direct link.",
-    photo: "/media/looppack-packaging.webp",
+    photo: "/media/how-discover.webp",
     tag: "Open the feed",
   },
   {
     name: "Publish",
     meta: "A founder saves a draft, previews it, and publishes when the words are ready.",
-    photo: "/media/axion-arm.webp",
+    photo: "/media/how-publish.webp",
     tag: "An idea is enough",
   },
   {
     name: "Ask",
     meta: "Someone else sends a purpose and a short note. A second pending request is refused.",
-    photo: "/media/agrosense-field.webp",
+    photo: "/media/how-ask.webp",
     tag: "Wait for accept",
   },
   {
     name: "Talk",
     meta: "A private thread opens only after the founder accepts. A third person cannot read it.",
-    photo: "/media/nila-chip.webp",
+    photo: "/media/how-talk.webp",
     tag: "Private thread",
   },
 ]
@@ -267,6 +267,7 @@ export function LandingPage() {
                 }}
               >
                 <span className="shot" style={{ backgroundImage: `url(${item.photo})`, animationDelay: `${index * 0.7}s` }} />
+                <span className="sheen" style={{ animationDelay: `${index * 0.45}s` }} />
                 <figcaption>
                   <strong>{item.name}</strong>
                   <span>{item.tag}</span>
@@ -306,13 +307,14 @@ export function LandingPage() {
               <Link to="/discover">See the feed →</Link>
             </div>
             <div className="gv-track" ref={trackRef}>
-              {(items.length ? items : looks.map((item, index) => ({ id: item.name, name: item.name, pitch: item.meta, sector: `0${index + 1}`, city: "Genevin", stage: item.tag }))).map((startup, index) => {
+              {(items.length ? items : looks.map((item) => ({ id: item.name, name: item.name, pitch: item.meta, sector: item.tag, city: "Genevin", stage: item.tag }))).map((startup, index) => {
                 const photo = "id" in startup && catalogFor(startup.id)?.photo ? catalogFor(startup.id)!.photo : looks[index % looks.length].photo
                 const href = items.length ? `/startups/${startup.id}` : "/how-it-works"
                 return (
                   <Link key={startup.id} to={href} className="gv-drop-card">
                     <div className="ph">
                       <span className="shot" style={{ backgroundImage: `url(${photo})`, animationDelay: `${index * 0.55}s` }} />
+                      <span className="sheen" style={{ animationDelay: `${index * 0.4}s` }} />
                     </div>
                     <div className="meta">
                       <div className="cl">
@@ -337,7 +339,7 @@ export function LandingPage() {
 
         <section className="gv-campaign" id="campaign">
           <div className="gv-poster">
-            <img src="/media/skyplot-drone.webp" alt="A small mapping drone above a field." />
+            <img src="/media/skyplot-drone.webp" alt="A small white mapping drone on a warm grey surface." />
             <div className="wm bk">{brand.name}</div>
           </div>
           <div className="gv-camp-copy">
