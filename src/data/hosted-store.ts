@@ -185,13 +185,30 @@ export function createHostedStore(client: SupabaseClient = createSupabase()): Lo
   async function loadActor(userId: string): Promise<void> {
     const profile = await client.from("profiles").select("id, display_name, headline, city, bio, roles").eq("id", userId).maybeSingle()
     if (profile.error) fail(profile.error, "Your profile was not found.")
-    if (!profile.data) {
+    let row = profile.data as ProfileRow | null
+    if (!row) {
+      const user = await client.auth.getUser()
+      const metaName = typeof user.data.user?.user_metadata?.full_name === "string" ? user.data.user.user_metadata.full_name.trim() : ""
+      const displayName = metaName.length > 0 && metaName.length <= 80 ? metaName : "New member"
+      const inserted = await client
+        .from("profiles")
+        .insert({ id: userId, display_name: displayName })
+        .select("id, display_name, headline, city, bio, roles")
+        .maybeSingle()
+      if (inserted.error && inserted.error.code !== "23505") fail(inserted.error, "Your profile was not found.")
+      const again = inserted.data
+        ? inserted
+        : await client.from("profiles").select("id, display_name, headline, city, bio, roles").eq("id", userId).maybeSingle()
+      if (again.error) fail(again.error, "Your profile was not found.")
+      row = (again.data as ProfileRow | null) ?? null
+    }
+    if (!row) {
       actor = null
-      return
+      throw new StoreError("invalid", "You signed in, but the profile could not be loaded.")
     }
     const contact = await client.from("private_contacts").select("email").eq("user_id", userId).maybeSingle()
     actor = {
-      ...publicProfile(profile.data as ProfileRow),
+      ...publicProfile(row),
       email: contact.data?.email ?? "",
     }
   }

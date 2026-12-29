@@ -73,6 +73,15 @@
   gap: 16px;
 }
 
+.gv-signin {
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
 .gv-btn {
   position: relative;
   display: inline-flex;
@@ -688,6 +697,16 @@
   background: #bfbab6;
 }
 
+.gv-drop-card .mark {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: #151919;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 64px;
+}
+
 .gv-drop-card .meta {
   padding: 16px 0 0 5px;
 }
@@ -833,6 +852,10 @@
     padding: 0 12px;
     font-size: 11px;
     white-space: nowrap;
+  }
+
+  .gv-signin {
+    font-size: 11px;
   }
 
   .gv-logo {

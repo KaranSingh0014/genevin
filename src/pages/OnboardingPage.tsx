@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from "react"
-import { Link, useNavigate } from "react-router-dom"
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom"
 import { brand } from "../config/brand.ts"
-import { errorMessage } from "../data/errors.ts"
+import { errorMessage, StoreError } from "../data/errors.ts"
 import { useActor, useStore } from "../data/store-context.tsx"
 import { usePageTitle } from "../hooks/usePageTitle.ts"
 import { Logo } from "../components/brand/Logo.tsx"
@@ -20,11 +20,11 @@ const reasons = [
   { id: "mentor", label: "I want to mentor founders.", next: "/discover", role: "" },
 ] as const
 
-function HostedAuth({ next, role }: { next: string; role: string }) {
+function HostedAuth({ next, role, startIn }: { next: string; role: string; startIn: boolean }) {
   const { store } = useStore()
   const actor = useActor()
   const navigate = useNavigate()
-  const [mode, setMode] = useState<"up" | "in">("up")
+  const [mode, setMode] = useState<"up" | "in">(startIn ? "in" : "up")
   const [displayName, setDisplayName] = useState("")
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
@@ -54,6 +54,7 @@ function HostedAuth({ next, role }: { next: string; role: string }) {
     try {
       if (mode === "in") {
         await store.signIn(email, password)
+        if (!store.currentActor()) throw new StoreError("invalid", "You signed in, but the profile could not be loaded.")
         await finish()
         return
       }
@@ -63,6 +64,7 @@ function HostedAuth({ next, role }: { next: string; role: string }) {
         setMode("in")
         return
       }
+      if (!store.currentActor()) throw new StoreError("invalid", "The account was created, but the profile could not be loaded.")
       await finish()
     } catch (caught) {
       setError(errorMessage(caught))
@@ -138,12 +140,15 @@ function HostedAuth({ next, role }: { next: string; role: string }) {
 }
 
 export function OnboardingPage() {
-  usePageTitle("Get started")
   const navigate = useNavigate()
   const { store } = useStore()
   const [reason, setReason] = useState<(typeof reasons)[number]["id"] | "">("")
   const chosen = reasons.find((item) => item.id === reason)
   const hosted = store.backend === "hosted"
+  const location = useLocation()
+  const [params] = useSearchParams()
+  const startIn = location.pathname === "/sign-in" || params.get("mode") === "in"
+  usePageTitle(startIn ? "Sign in" : "Get started")
 
   return (
     <div className="gv-site min-h-screen bg-background">
@@ -185,7 +190,7 @@ export function OnboardingPage() {
           ))}
         </ul>
         {hosted ? (
-          <HostedAuth next={chosen?.next ?? "/discover"} role={chosen?.role ?? ""} />
+          <HostedAuth key={startIn ? "in" : "up"} next={chosen?.next ?? "/discover"} role={chosen?.role ?? ""} startIn={startIn} />
         ) : (
           <section className="space-y-3">
             <h2 className="text-xl">Choose a fictional person</h2>

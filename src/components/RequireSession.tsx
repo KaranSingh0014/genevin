@@ -13,7 +13,7 @@ export function RequireSession({ children }: { children: ReactNode }) {
         <div className="space-y-4">
           <h1 className="text-4xl">Sign in to continue</h1>
           <p className="max-w-2xl text-muted-foreground">Use your email and password. A new account is free.</p>
-          <Link to="/start" className={buttonVariants()}>
+          <Link to="/sign-in" className={buttonVariants()}>
             Sign in
           </Link>
         </div>

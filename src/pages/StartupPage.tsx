@@ -44,7 +44,7 @@ function IntroPanel({ startupId, ownerId }: { startupId: string; ownerId: string
         <div className="space-y-3">
           {store.backend === "hosted" ? (
             <p>
-              <Link className="text-primary underline" to="/start">
+              <Link className="text-primary underline" to="/sign-in">
                 Sign in
               </Link>{" "}
               to send a request.

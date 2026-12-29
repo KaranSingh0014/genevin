@@ -63,7 +63,7 @@ export function IdentityMenu() {
               </button>
             </>
           ) : (
-            <Link to="/start" className="text-sm underline" onClick={closeMenu}>
+            <Link to="/sign-in" className="text-sm underline" onClick={closeMenu}>
               Sign in or create an account
             </Link>
           )}

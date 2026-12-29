@@ -21,6 +21,7 @@ export function AppRoutes() {
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/start" element={<OnboardingPage />} />
+      <Route path="/sign-in" element={<OnboardingPage />} />
       <Route element={<AppShell />}>
         <Route path="/discover" element={<DiscoverPage />} />
         <Route path="/founders" element={<FoundersPage />} />

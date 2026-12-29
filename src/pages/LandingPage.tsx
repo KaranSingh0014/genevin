@@ -217,6 +217,11 @@ export function LandingPage() {
         </nav>
         <div className="gv-nav-right">
           <ThemeToggle />
+          {demo ? null : (
+            <Link to="/sign-in" className="gv-signin">
+              Sign in
+            </Link>
+          )}
           <Link to="/start" className="gv-btn light">
             <span className="lbl">Get started</span>
           </Link>
@@ -307,14 +312,19 @@ export function LandingPage() {
               <Link to="/discover">See the feed →</Link>
             </div>
             <div className="gv-track" ref={trackRef}>
-              {(items.length ? items : looks.map((item) => ({ id: item.name, name: item.name, pitch: item.meta, sector: item.tag, city: "Genevin", stage: item.tag }))).map((startup, index) => {
-                const photo = "id" in startup && catalogFor(startup.id)?.photo ? catalogFor(startup.id)!.photo : looks[index % looks.length].photo
-                const href = items.length ? `/startups/${startup.id}` : "/how-it-works"
+              {items.map((startup, index) => {
+                const photo = catalogFor(startup.id)?.photo
                 return (
-                  <Link key={startup.id} to={href} className="gv-drop-card">
+                  <Link key={startup.id} to={`/startups/${startup.id}`} className="gv-drop-card">
                     <div className="ph">
-                      <span className="shot" style={{ backgroundImage: `url(${photo})`, animationDelay: `${index * 0.55}s` }} />
-                      <span className="sheen" style={{ animationDelay: `${index * 0.4}s` }} />
+                      {photo ? (
+                        <>
+                          <span className="shot" style={{ backgroundImage: `url(${photo})`, animationDelay: `${index * 0.55}s` }} />
+                          <span className="sheen" style={{ animationDelay: `${index * 0.4}s` }} />
+                        </>
+                      ) : (
+                        <span className="mark">{startup.name.slice(0, 1)}</span>
+                      )}
                     </div>
                     <div className="meta">
                       <div className="cl">
@@ -328,12 +338,18 @@ export function LandingPage() {
                 )
               })}
             </div>
-            <div className="gv-prog">
-              <i ref={fillRef} style={{ transform: "scaleX(0.375)" }} />
-            </div>
+            {items.length > 0 ? (
+              <div className="gv-prog">
+                <i ref={fillRef} style={{ transform: "scaleX(0.375)" }} />
+              </div>
+            ) : (
+              <i ref={fillRef} hidden />
+            )}
+            {feed.status === "loading" ? <p style={{ padding: "24px 48px 0" }}>Loading published pitches…</p> : null}
             {feed.status === "ready" && items.length === 0 ? (
               <p style={{ padding: "24px 48px 0" }}>No startup is published yet. Published pitches will show here.</p>
             ) : null}
+            {feed.status === "error" ? <p style={{ padding: "24px 48px 0" }}>Published pitches could not be loaded.</p> : null}
           </div>
         </section>
 

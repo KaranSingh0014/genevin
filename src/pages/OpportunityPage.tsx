@@ -61,7 +61,7 @@ function ProposalPanel({ opportunityId, ownerId }: { opportunityId: string; owne
         <h2 className="text-2xl">Respond with a startup</h2>
         {store.backend === "hosted" ? (
           <p>
-            <Link className="text-primary underline" to="/start">
+            <Link className="text-primary underline" to="/sign-in">
               Sign in
             </Link>{" "}
             to send a private proposal.
