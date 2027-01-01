@@ -169,14 +169,14 @@ The demo banner returns. Demo people are not copied into the Supabase project.
 
 ### Optional: Google sign-in
 
-Skip this. The live sign-in form uses email and password, and the Google button stays hidden while that provider is off. Turning Google on needs a free Google Cloud project. Do not enable billing. After the provider works, the button can be added back.
+The sign-in form shows Continue with Google. The button starts Google only after that provider is on. Until then, Genevin keeps the person on the sign-in page. Turning Google on needs a free Google Cloud project. Do not enable billing.
 
 1. Open [https://console.cloud.google.com](https://console.cloud.google.com) and create a project.
 2. Configure the OAuth consent screen as an external app in testing, and add your own Google account as a test user.
 3. Create an OAuth client of type **Web application**.
-4. Authorized JavaScript origin: `http://localhost:5173`.
-5. Authorized redirect URI: `https://YOUR-PROJECT.supabase.co/auth/v1/callback`. Replace YOUR-PROJECT with the name in your Supabase URL. This redirect is the Supabase address, not the Genevin address.
-6. In Supabase, open **Authentication**, then **Providers**, then **Google**. Turn it on. Paste the Google client id and client secret there. Do not put the Google secret in `.env.local` or in the React app.
+4. Authorized JavaScript origins: `http://localhost:5173` and `https://genevin-ks.vercel.app`.
+5. Authorized redirect URI: `https://bbqqwiedoxnrpcvwealp.supabase.co/auth/v1/callback`. This redirect is the Supabase address, not the Genevin address.
+6. In Supabase, open **Authentication**, then **Providers**, then **Google**. Turn it on. Paste the Google client id and client secret there. Do not put the Google secret in `.env.local` or in the React app. Also add `https://genevin-ks.vercel.app/discover` to the Auth redirect URLs.
 7. Restart `npm.cmd run dev`.
 
 Confirm the current field names in [Supabase Google auth](https://supabase.com/docs/guides/auth/social-login/auth-google) if the dashboard labels differ.
