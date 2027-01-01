@@ -124,6 +124,16 @@ function HostedAuth({ next, role, startIn }: { next: string; role: string; start
       <button type="button" className="text-sm underline" onClick={() => setMode(mode === "up" ? "in" : "up")}>
         {mode === "up" ? "I already have an account" : "I need an account"}
       </button>
+      <Button
+        type="button"
+        variant="outline"
+        onClick={() => {
+          setError(null)
+          void store.signInWithGoogle().catch((caught: unknown) => setError(errorMessage(caught)))
+        }}
+      >
+        Continue with Google
+      </Button>
     </section>
   )
 }

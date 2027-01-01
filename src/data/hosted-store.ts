@@ -3,7 +3,7 @@ import { PAGE_SIZE } from "../config/vocab.ts"
 import type { OpportunityKind, Role } from "../config/vocab.ts"
 import { StoreError } from "./errors.ts"
 import type { LocalStore } from "./local-store.ts"
-import { createSupabase } from "./supabase-client.ts"
+import { createSupabase, supabaseConfig } from "./supabase-client.ts"
 import type {
   ChatMessage,
   InboxItem,
@@ -378,7 +378,26 @@ export function createHostedStore(client: SupabaseClient = createSupabase()): Lo
       return { needsEmailConfirm: false }
     },
     async signInWithGoogle() {
-      throw new StoreError("invalid", "Google sign-in is not enabled. Use email and password.")
+      const config = supabaseConfig()
+      if (!config) throw new StoreError("unconfigured", "Add the Supabase address and the publishable key, then restart the app.")
+      let googleEnabled = false
+      try {
+        const response = await fetch(`${config.url}/auth/v1/settings`, { headers: { apikey: config.key } })
+        if (response.ok) {
+          const settings = (await response.json()) as { external?: { google?: boolean } }
+          googleEnabled = settings.external?.google === true
+        }
+      } catch {
+        googleEnabled = false
+      }
+      if (!googleEnabled) {
+        throw new StoreError("invalid", "Google sign-in is not enabled yet. Use email and password.")
+      }
+      const result = await client.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo: `${window.location.origin}/discover` },
+      })
+      if (result.error) throw new StoreError("invalid", result.error.message)
     },
     subscribe(listener) {
       listeners.add(listener)
