@@ -378,11 +378,7 @@ export function createHostedStore(client: SupabaseClient = createSupabase()): Lo
       return { needsEmailConfirm: false }
     },
     async signInWithGoogle() {
-      const result = await client.auth.signInWithOAuth({
-        provider: "google",
-        options: { redirectTo: `${window.location.origin}/discover` },
-      })
-      if (result.error) throw new StoreError("invalid", result.error.message)
+      throw new StoreError("invalid", "Google sign-in is not enabled. Use email and password.")
     },
     subscribe(listener) {
       listeners.add(listener)

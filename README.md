@@ -169,7 +169,7 @@ The demo banner returns. Demo people are not copied into the Supabase project.
 
 ### Optional: Google sign-in
 
-Skip this unless you want the Google button to work. It needs a free Google Cloud project. Do not enable billing.
+Skip this. The live sign-in form uses email and password, and the Google button stays hidden while that provider is off. Turning Google on needs a free Google Cloud project. Do not enable billing. After the provider works, the button can be added back.
 
 1. Open [https://console.cloud.google.com](https://console.cloud.google.com) and create a project.
 2. Configure the OAuth consent screen as an external app in testing, and add your own Google account as a test user.

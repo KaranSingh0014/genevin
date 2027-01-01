@@ -22,7 +22,7 @@ Commands were run in this repository on 18 Dec 2026.
 ## Not run
 
 - A live Supabase project. The project URL and publishable key have to be created by the person using the app. They were not available here, and they should not be pasted into chat.
-- Google sign-in. The button is present. It works only after the Google provider is turned on.
+- Google sign-in. The button is hidden because the Google provider is not enabled. Email and password are the sign-in path.
 - Deploy. No paid service was enabled.
 
 ## Next step
