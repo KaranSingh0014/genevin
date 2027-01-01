@@ -3,11 +3,14 @@ import { Link } from "react-router-dom"
 import { errorMessage, isStoreError } from "../data/errors.ts"
 import { Button } from "./ui/button.tsx"
 
-export function LoadingMessage({ label = "Loading…" }: { label?: string }) {
+export function LoadingMessage({ label = "Loading" }: { label?: string }) {
   return (
-    <p className="text-muted-foreground" aria-live="polite">
-      {label}
-    </p>
+    <div aria-live="polite" aria-busy="true" className="space-y-3">
+      <span className="sr-only">{label}</span>
+      <div className="h-7 w-40 animate-pulse rounded-2xl bg-secondary" />
+      <div className="h-36 animate-pulse rounded-2xl bg-secondary" />
+      <div className="h-24 animate-pulse rounded-2xl bg-secondary" />
+    </div>
   )
 }
 
@@ -29,7 +32,7 @@ export function NotFoundMessage({ title = "Nothing is published at this link." }
     <div className="space-y-3">
       <h1 className="text-3xl">{title}</h1>
       <p className="text-muted-foreground">Drafts, closed posts, and private conversations stay hidden.</p>
-      <Link to="/" className="text-primary underline">
+      <Link to="/discover" className="text-primary underline">
         Back to discover
       </Link>
     </div>

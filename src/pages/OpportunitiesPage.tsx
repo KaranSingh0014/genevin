@@ -5,6 +5,7 @@ import { useActor } from "../data/store-context.tsx"
 import { formatDate, formatInr } from "../lib/format.ts"
 import { usePageTitle } from "../hooks/usePageTitle.ts"
 import { useStoreQuery } from "../hooks/useStoreQuery.ts"
+import { Reveal } from "../components/motion/Reveal.tsx"
 import { EmptyMessage, QueryGate } from "../components/StateMessage.tsx"
 import { Badge } from "../components/ui/badge.tsx"
 import { buttonVariants } from "../components/ui/button.tsx"
@@ -110,8 +111,10 @@ export function OpportunitiesPage() {
             <EmptyMessage title="No open opportunities match">Try clearing the filters.</EmptyMessage>
           ) : (
             <div className="space-y-4">
-              {pageResult.items.map((opportunity) => (
-                <OpportunityCard key={opportunity.id} opportunity={opportunity} />
+              {pageResult.items.map((opportunity, index) => (
+                <Reveal key={opportunity.id} delay={Math.min(index, 6) * 70}>
+                  <OpportunityCard opportunity={opportunity} />
+                </Reveal>
               ))}
               {pageResult.total > pageResult.pageSize ? (
                 <nav aria-label="Opportunity pages" className="flex items-center gap-4 text-sm">

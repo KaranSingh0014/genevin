@@ -1,0 +1,112 @@
+/* Kerbside skin for every Genevin screen except the home page, which has its own sheet. */
+
+body:not(:has(.gv-home)) {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+body:not(:has(.gv-home)) h1,
+body:not(:has(.gv-home)) h2,
+body:not(:has(.gv-home)) h3 {
+  font-family: "Archivo Black", "Archivo", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+body:not(:has(.gv-home)) .rounded-2xl,
+body:not(:has(.gv-home)) .rounded-xl,
+body:not(:has(.gv-home)) .rounded-lg,
+body:not(:has(.gv-home)) .rounded-md,
+body:not(:has(.gv-home)) .rounded-\[14px\],
+body:not(:has(.gv-home)) .rounded-\[20px\],
+body:not(:has(.gv-home)) .rounded-full {
+  border-radius: 0;
+}
+
+body:not(:has(.gv-home)) input,
+body:not(:has(.gv-home)) select,
+body:not(:has(.gv-home)) textarea {
+  border-radius: 0;
+  border-color: var(--foreground);
+  background: var(--card);
+}
+
+body:not(:has(.gv-home)) article,
+body:not(:has(.gv-home)) details,
+body:not(:has(.gv-home)) aside,
+body:not(:has(.gv-home)) li {
+  box-shadow: none;
+}
+
+body:not(:has(.gv-home)) .border-border {
+  border-color: var(--foreground);
+}
+
+.gv-site-btn {
+  border-radius: 0;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+}
+
+.gv-site-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.gv-site-btn:hover {
+  transform: none;
+}
+
+.page-enter > * {
+  animation: gv-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-enter > *:nth-child(2) { animation-delay: 60ms; }
+.page-enter > *:nth-child(3) { animation-delay: 120ms; }
+.page-enter > *:nth-child(4) { animation-delay: 180ms; }
+.page-enter > *:nth-child(5) { animation-delay: 240ms; }
+.page-enter > *:nth-child(n + 6) { animation-delay: 280ms; }
+
+@keyframes gv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+body:not(:has(.gv-home)) article {
+  transition: transform 180ms ease;
+}
+
+body:not(:has(.gv-home)) article:hover {
+  transform: translateY(-3px);
+}
+
+body:not(:has(.gv-home)) a {
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .page-enter > *,
+  .gv-site-btn::after,
+  .gv-site-btn:hover,
+  body:not(:has(.gv-home)) article,
+  body:not(:has(.gv-home)) article:hover {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
+.gv-mark {
+  border-radius: 0;
+}

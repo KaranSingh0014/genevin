@@ -20,7 +20,7 @@ export function DemoIdentityPicker({ onChosen }: { onChosen?: () => void }) {
               <button
                 type="button"
                 aria-pressed={actor?.id === person.id}
-                className="w-full rounded-md border border-border bg-card px-3 py-2 text-left hover:bg-accent"
+                className="w-full border border-foreground bg-card px-3 py-2 text-left hover:bg-accent"
                 onClick={() => {
                   void store.enterDemoSession(person.id)
                   onChosen?.()
@@ -44,16 +44,45 @@ export function IdentityMenu() {
   const actor = useActor()
   const detailsRef = useRef<HTMLDetailsElement>(null)
 
+  if (store.backend === "hosted") {
+    return (
+      <details ref={detailsRef} className="relative">
+        <summary className="h-11 cursor-pointer list-none border border-foreground bg-card px-3 py-2 text-sm">
+          <span className="sm:hidden">{actor ? actor.displayName.split(" ")[0] : "Account"}</span>
+          <span className="hidden sm:inline">{actor ? actor.displayName : "Sign in"}</span>
+        </summary>
+        <div className="absolute right-0 z-30 mt-2 w-72 border border-foreground bg-card p-3">
+          {actor ? (
+            <>
+              <p className="mb-2 text-sm text-muted-foreground">Signed in. Your email stays private.</p>
+              <Link to="/profile" className="inline-block text-sm underline" onClick={closeMenu}>
+                Edit profile
+              </Link>
+              <button type="button" className="mt-2 block text-sm underline" onClick={() => void store.leaveDemoSession()}>
+                Sign out
+              </button>
+            </>
+          ) : (
+            <Link to="/sign-in" className="text-sm underline" onClick={closeMenu}>
+              Sign in or create an account
+            </Link>
+          )}
+        </div>
+      </details>
+    )
+  }
+
   function closeMenu() {
     if (detailsRef.current) detailsRef.current.open = false
   }
 
   return (
     <details ref={detailsRef} className="relative">
-      <summary className="h-9 cursor-pointer list-none rounded-md border border-border bg-card px-3 py-2 text-sm">
-        {actor ? actor.displayName : "Demo identity"}
+      <summary className="h-11 cursor-pointer list-none border border-foreground bg-card px-3 py-2 text-sm">
+        <span className="sm:hidden">{actor ? actor.displayName.split(" ")[0] : "Demo"}</span>
+        <span className="hidden sm:inline">{actor ? actor.displayName : "Demo identity"}</span>
       </summary>
-      <div className="absolute right-0 z-30 mt-2 w-72 rounded-lg border border-border bg-card p-3 shadow-lg">
+      <div className="absolute right-0 z-30 mt-2 w-72 border border-foreground bg-card p-3">
         <p className="mb-2 text-sm text-muted-foreground">{brand.demoBanner}</p>
         <DemoIdentityPicker onChosen={closeMenu} />
         {actor ? (
