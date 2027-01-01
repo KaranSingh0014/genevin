@@ -6,6 +6,7 @@ import { useStore } from "../data/store-context.tsx"
 import { usePageTitle } from "../hooks/usePageTitle.ts"
 import { useStoreQuery } from "../hooks/useStoreQuery.ts"
 import { ThemeToggle } from "../components/ThemeToggle.tsx"
+import { CampaignThread, HowLookScene } from "./HowLookScene.tsx"
 
 const nav = [
   { to: "/discover", label: "Discover" },
@@ -19,25 +20,25 @@ const looks = [
   {
     name: "Discover",
     meta: "Read a published pitch. Drafts stay hidden, including from a direct link.",
-    photo: "/media/how-discover.webp",
+    scene: "discover" as const,
     tag: "Open the feed",
   },
   {
     name: "Publish",
     meta: "A founder saves a draft, previews it, and publishes when the words are ready.",
-    photo: "/media/how-publish.webp",
+    scene: "publish" as const,
     tag: "An idea is enough",
   },
   {
     name: "Ask",
     meta: "Someone else sends a purpose and a short note. A second pending request is refused.",
-    photo: "/media/how-ask.webp",
+    scene: "ask" as const,
     tag: "Wait for accept",
   },
   {
     name: "Talk",
     meta: "A private thread opens only after the founder accepts. A third person cannot read it.",
-    photo: "/media/how-talk.webp",
+    scene: "talk" as const,
     tag: "Private thread",
   },
 ]
@@ -267,7 +268,7 @@ export function LandingPage() {
                 className="gv-card-model"
                 data-slot={slots[index]}
               >
-                <span className="shot" style={{ backgroundImage: `url(${item.photo})`, animationDelay: `${index * 0.7}s` }} />
+                <HowLookScene scene={item.scene} />
                 <span className="sheen" style={{ animationDelay: `${index * 0.45}s` }} />
                 <figcaption>
                   <strong>{item.name}</strong>
@@ -351,7 +352,7 @@ export function LandingPage() {
 
         <section className="gv-campaign" id="campaign">
           <div className="gv-poster">
-            <img src="/media/skyplot-drone.webp" alt="A small white mapping drone on a warm grey surface." />
+            <CampaignThread />
             <div className="wm bk">{brand.name}</div>
           </div>
           <div className="gv-camp-copy">
