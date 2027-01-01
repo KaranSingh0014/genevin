@@ -166,7 +166,7 @@ export function LandingPage() {
       if (!reduce && campaign && c1 && c2) {
         const q = Math.min(1, Math.max(0, (window.innerHeight - campaign.getBoundingClientRect().top) / (window.innerHeight * 0.85)))
         const eased = 1 - (1 - q) ** 3
-        const shift = (1 - eased) * 0.18 * window.innerWidth
+        const shift = (1 - eased) * Math.min(28, 0.03 * window.innerWidth)
         c1.style.transform = `translate3d(${-shift}px, 0, 0)`
         c2.style.transform = `translate3d(${shift}px, 0, 0)`
         c1.style.opacity = String(0.15 + 0.85 * eased)
@@ -186,10 +186,10 @@ export function LandingPage() {
   const current = looks[look]
   const slots = looks.map((_, index) => {
     const rel = (index - look + looks.length) % looks.length
-    if (rel === 0) return { x: 0, s: 1, o: 1, z: 3 }
-    if (rel === 1) return { x: 220, s: 0.8, o: 0.6, z: 2 }
-    if (rel === looks.length - 1) return { x: -220, s: 0.8, o: 0.6, z: 2 }
-    return { x: 0, s: 0.6, o: 0, z: 1 }
+    if (rel === 0) return "center"
+    if (rel === 1) return "next"
+    if (rel === looks.length - 1) return "prev"
+    return "back"
   })
 
   return (
@@ -265,11 +265,7 @@ export function LandingPage() {
               <figure
                 key={item.name}
                 className="gv-card-model"
-                style={{
-                  transform: `translate3d(${slots[index].x}px,0,0) scale(${slots[index].s})`,
-                  opacity: slots[index].o,
-                  zIndex: slots[index].z,
-                }}
+                data-slot={slots[index]}
               >
                 <span className="shot" style={{ backgroundImage: `url(${item.photo})`, animationDelay: `${index * 0.7}s` }} />
                 <span className="sheen" style={{ animationDelay: `${index * 0.45}s` }} />
@@ -367,7 +363,7 @@ export function LandingPage() {
               <span className="c1">A conversation</span>
               <span className="c2">After accept.</span>
             </h2>
-            <p style={{ maxWidth: 420, color: "#c2bdb7" }}>A private thread opens only after the founder accepts. Genevin takes no payment.</p>
+            <p className="gv-camp-note">A private thread opens only after the founder accepts. Genevin takes no payment.</p>
             <Link to="/start" className="gv-btn light" style={{ marginTop: 28 }}>
               <span className="lbl">Publish your idea</span>
               <span className="arr">→</span>
